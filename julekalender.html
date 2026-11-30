@@ -821,16 +821,15 @@
       }
       if (chimeAudioCtx.state === "suspended") chimeAudioCtx.resume();
       var now = chimeAudioCtx.currentTime;
-      // "Jingle Bells" (1857) - fritt tilgjengelig folkemelodi, egen syntetisert fremføring
-      var E = 659.25, G = 783.99, C = 523.25, D = 587.33;
+      // "Glade jul" / "Stille Natt" (Franz Xaver Gruber, 1818) - fritt tilgjengelig,
+      // egen syntetisert fremføring av åpningsfrasen
+      var G4 = 392.00, A4 = 440.00, E4 = 329.63;
       var melody = [
-        { f: E, d: 0.16 }, { f: E, d: 0.16 }, { f: E, d: 0.32 },
-        { f: E, d: 0.16 }, { f: E, d: 0.16 }, { f: E, d: 0.32 },
-        { f: E, d: 0.16 }, { f: G, d: 0.16 }, { f: C, d: 0.16 }, { f: D, d: 0.16 },
-        { f: E, d: 0.7 }
+        { f: G4, d: 0.32 }, { f: A4, d: 0.32 }, { f: G4, d: 0.32 }, { f: E4, d: 0.95 },
+        { f: G4, d: 0.32 }, { f: A4, d: 0.32 }, { f: G4, d: 0.32 }, { f: E4, d: 0.95 }
       ];
       var t = now;
-      var gap = 0.03;
+      var gap = 0.04;
       melody.forEach(function (note) {
         playBellNote(chimeAudioCtx, note.f, t, note.d);
         t += note.d + gap;
