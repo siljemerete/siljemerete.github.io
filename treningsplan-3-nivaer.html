@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treningsplan i tre nivåer | Silje Merete SMART Helseveiledning</title>
+<link rel="icon" href="images/favicon-sm-v3-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon-sm-v3.png">
+<meta name="description" content="Treningsplan i tre nivåer med ukeplan og illustrerte styrkeøvelser. Start hjemme uten utstyr, bygg videre i ditt tempo, og ta planen med på treningssenter.">
+<style>
+  :root {
+    --bg: #f0f7f9;
+    --card: #ffffff;
+    --ink: #12313d;
+    --muted: #4f7080;
+    --accent: #1f7a8c;
+    --accent-dark: #145868;
+    --accent-soft: #dff1f5;
+    --warn: #c9823f;
+    --warn-soft: #faf1e2;
+    --border: #cfe3e8;
+    --shadow: 0 1px 3px rgba(18, 49, 61, 0.08), 0 1px 2px rgba(18, 49, 61, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, var(--accent-soft), var(--bg));
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .hero h1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.8rem;
+    color: var(--accent-dark);
+  }
+
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 46ch;
+    margin-inline: auto;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem 1.5rem 2rem;
+    margin: 2rem 0;
+    box-shadow: var(--shadow);
+  }
+
+  .card h2 {
+    margin: 0 0 0.6rem;
+    color: var(--accent-dark);
+    font-size: 1.3rem;
+  }
+
+  .card h3 {
+    margin: 1.25rem 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1.05rem;
+  }
+
+  .card p { margin: 0 0 0.75rem; }
+  .card p:last-child { margin-bottom: 0; }
+
+  .card > p.desc {
+    margin: 0 0 1.25rem;
+    color: var(--muted);
+  }
+
+  .message-card {
+    border-left: 4px solid var(--accent);
+  }
+
+  .week {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .week li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week li:last-child { border-bottom: 0; }
+
+  .week .day {
+    font-weight: 700;
+    color: var(--accent-dark);
+  }
+
+  .week .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    margin-left: 0.3rem;
+    vertical-align: 0.1em;
+  }
+
+  .tag.strength { background: var(--accent); color: #fff; }
+  .tag.hard { background: var(--warn); color: #fff; }
+  .tag.easy { background: var(--accent-soft); color: var(--accent-dark); }
+
+  .week .detail {
+    display: block;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .exercises {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  .exercises li {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+    border-radius: 8px;
+  }
+
+  .exercises .thumb {
+    display: block;
+    width: 72px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+  }
+
+  .thumb-link { display: block; border-radius: 6px; }
+  .thumb-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .exercises li:nth-child(odd) { background: var(--accent-soft); }
+
+  .exercises .sets {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+
+  .meta {
+    margin: 0 0 1.25rem;
+    padding: 0.75rem 1rem;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+
+  .formula {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .formula.not {
+    color: var(--muted);
+    background: #f4f6f7;
+    font-weight: 600;
+    text-decoration: line-through;
+    text-decoration-color: rgba(79, 112, 128, 0.5);
+  }
+
+  .plain-list {
+    margin: 0 0 0.75rem;
+    padding-left: 1.25rem;
+  }
+
+  .plain-list li { margin: 0 0 0.5rem; }
+
+  .caution-card {
+    background: var(--warn-soft);
+    border: 1px solid #ecd3ac;
+    border-left: 4px solid var(--warn);
+  }
+
+  .caution-card h2 { color: #8a5a25; }
+
+  .home-link {
+    display: block;
+    text-align: center;
+    margin: 1rem 0 3rem;
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .home-link:hover { text-decoration: underline; }
+
+  footer.closing {
+    margin: 2rem 0 1rem;
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  footer.closing strong { color: var(--accent-dark); }
+
+  .page-logo {
+    display: block;
+    width: 84px;
+    height: 84px;
+    margin: 0 auto 0.75rem;
+    padding: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.6), 0 2px 10px rgba(22, 40, 58, 0.25);
+  }
+
+  .page-logo img {
+    display: block;
+    width: 84px;
+    height: 84px;
+  }
+
+  .place-switch {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+  }
+
+  .place-switch button {
+    flex: 1;
+    font-size: 0.98rem;
+    padding: 0.7rem 0.75rem;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--accent-dark);
+    cursor: pointer;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .place-switch button span {
+    display: block;
+    font-weight: 400;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .place-switch button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .place-switch button[aria-pressed="true"] span { color: var(--accent-soft); }
+
+  .exercises .how {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .about-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    margin: 2rem 0 0;
+    box-shadow: var(--shadow);
+  }
+
+  .about-box summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+  }
+
+  .about-box summary::-webkit-details-marker { display: none; }
+
+  .about-box summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 10px;
+  }
+
+  .about-box .chevron { transition: transform 0.2s; }
+  .about-box[open] .chevron { transform: rotate(90deg); }
+
+  .about-body { padding: 0 1.25rem 1.25rem; }
+  .about-body p { margin: 0 0 0.75rem; }
+  .about-body p:last-child { margin-bottom: 0; }
+
+  .about-body .source {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .about-body .source a { color: var(--accent-dark); font-weight: 600; }
+
+  .about-box.equipment { margin: 1.5rem 0 0; box-shadow: none; }
+
+  .about-body h4 {
+    margin: 1.1rem 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 0.98rem;
+  }
+
+  .weights {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 0 0 0.75rem;
+  }
+
+  .weights th,
+  .weights td {
+    text-align: left;
+    padding: 0.45rem 0.4rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .weights th { color: var(--accent-dark); font-size: 0.85rem; }
+  .weights td:not(:first-child), .weights th:not(:first-child) { white-space: nowrap; }
+
+  .equip-button {
+    display: inline-block;
+    margin-top: 0.7rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .equip-button:hover { background: var(--accent-dark); }
+  .equip-button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+
+  .card .source {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-top: 0.75rem;
+  }
+
+  .card .source a, .sources a { color: var(--accent-dark); font-weight: 600; }
+
+  .level-switch button { font-size: 0.92rem; padding: 0.65rem 0.4rem; }
+
+  .sources { margin: 0; padding-left: 1.1rem; font-size: 0.9rem; }
+  .sources li { margin: 0 0 0.6rem; }
+
+  .card a:not([class]) { color: var(--accent-dark); font-weight: 600; }
+
+  .level-note {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 0.9rem 1rem 1rem;
+    margin: 0 0 1.25rem;
+    font-size: 0.95rem;
+  }
+
+  .level-note p { margin: 0 0 0.5rem; }
+
+  .bank-box {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 1rem 1.1rem 1.2rem;
+    margin: 0 0 1.5rem;
+  }
+
+  .bank-box h3 { margin-top: 0; }
+  .bank-box p { margin: 0 0 0.75rem; }
+  .bank-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0.5rem 0 0;
+    padding: 0.95rem 1.2rem;
+    border-radius: 12px;
+    background: #a35a1f;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(18, 49, 61, 0.18);
+  }
+
+  .bank-button small {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .bank-button .arrow { font-size: 1.4rem; line-height: 1; }
+  .bank-button:hover { background: #87491a; }
+  .bank-button:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 2px; }
+
+  .print-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .print-box p { margin: 0; flex: 1 1 220px; font-size: 0.9rem; color: var(--muted); }
+  .print-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-dark);
+    background: var(--card);
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-button:hover { background: var(--accent-soft); }
+  .print-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .print-only { display: none; }
+
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff; font-size: 11pt; }
+    .hero { background: none; padding: 0 0 0.5rem; border: 0; text-align: left; }
+    .hero h1 { font-size: 18pt; margin: 0 0 0.25rem; }
+    .hero p { margin: 0; max-width: none; }
+    .page-logo, .print-box, .place-switch, .figure-switch, .equip-button, .bank-button,
+    .home-link, footer.closing, .about-box .chevron { display: none !important; }
+    .print-only { display: block; margin: 0.4rem 0 0; font-size: 10pt; color: #444; }
+    .wrap { max-width: none; padding: 0; }
+    .card, .about-box { box-shadow: none !important; margin: 0.8rem 0 !important; padding: 0.8rem 1rem !important; break-inside: auto; }
+    .card h2, .card h3, .about-box summary { break-after: avoid; }
+    .exercises li, .week li, .meta, .bank-box, .level-note { break-inside: avoid; }
+    .exercises li:nth-child(odd), .meta, .bank-box, .level-note { background: #f3f6f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .thumb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit !important; text-decoration: none !important; }
+  }
+
+
+  .bank-intro ol { margin: 0 0 0.75rem; padding-left: 1.25rem; }
+  .bank-intro ol li { margin: 0 0 0.5rem; }
+
+  .group { margin: 0 0 0.9rem; box-shadow: none; }
+  .group:first-of-type { margin-top: 0; }
+  .group summary .count { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; margin-top: 0.1rem; }
+  .group .about-body > p.muscles { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.92rem; }
+  .group .exercises { margin-bottom: 0; }
+  .group-note { margin: 0.9rem 0 0; padding: 0.75rem 1rem; border-radius: 8px; background: var(--warn-soft); font-size: 0.92rem; }
+
+  .exercises li.no-img,
+  .bank[data-show="gym"] .exercises li.no-img-gym,
+  .bank[data-show="home"] .exercises li.no-img-home { grid-template-columns: 1fr; padding-left: 0.9rem; }
+
+  .bank[data-show="gym"] .v-home,
+  .bank[data-show="home"] .v-gym,
+  .bank[data-kjonn="kvinne"] .k-mann,
+  .bank[data-kjonn="mann"] .k-kvinne { display: none; }
+
+  .figure-switch { display: flex; align-items: center; gap: 0.5rem; margin: -0.4rem 0 1.25rem; font-size: 0.9rem; color: var(--muted); }
+  .figure-switch button {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .figure-switch button[aria-pressed="true"] { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+
+  .plan-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+  .plan-links a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    background: var(--card);
+  }
+  .plan-links a:hover { background: var(--accent-soft); }
+
+  .print-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin: 1.5rem 0 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+  .print-box p { margin: 0; flex: 1 1 220px; font-size: 0.9rem; color: var(--muted); }
+  .print-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-dark);
+    background: var(--card);
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .print-button:hover { background: var(--accent-soft); }
+  .print-button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .print-only { display: none; }
+
+  @media print {
+    @page { margin: 14mm; }
+    body { background: #fff; font-size: 11pt; }
+    .hero { background: none; padding: 0 0 0.5rem; border: 0; text-align: left; }
+    .hero h1 { font-size: 18pt; margin: 0 0 0.25rem; }
+    .hero p { margin: 0; max-width: none; }
+    .page-logo, .print-box, .place-switch, .figure-switch, .equip-button, .bank-button,
+    .home-link, footer.closing, .about-box .chevron { display: none !important; }
+    .print-only { display: block; margin: 0.4rem 0 0; font-size: 10pt; color: #444; }
+    .wrap { max-width: none; padding: 0; }
+    .card, .about-box { box-shadow: none !important; margin: 0.8rem 0 !important; padding: 0.8rem 1rem !important; break-inside: auto; }
+    .card h2, .card h3, .about-box summary { break-after: avoid; }
+    .exercises li, .week li, .meta, .bank-box, .level-note { break-inside: avoid; }
+    .exercises li:nth-child(odd), .meta, .bank-box, .level-note { background: #f3f6f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .thumb { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    a { color: inherit !important; text-decoration: none !important; }
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 420px) {
+    .about-box.equipment summary { padding: 0.9rem 0.9rem; }
+    .about-box.equipment .about-body { padding: 0 0.9rem 1rem; }
+    .weights { font-size: 0.82rem; }
+    .weights th, .weights td { padding: 0.4rem 0.25rem; }
+    .weights td:not(:first-child), .weights th:not(:first-child) { white-space: normal; }
+    .exercises li { grid-template-columns: 64px 1fr; }
+    .exercises .thumb { width: 64px; height: 54px; }
+    .exercises .thumb-link { grid-row: span 2; }
+    .exercises .sets { grid-column: 2; }
+    .week li { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+</style>
+</head>
+<body>
+<style>
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; margin:0 0 1.25rem; }
+  .levels button { font:inherit; font-weight:600; line-height:1.3; padding:.8rem .4rem; border-radius:12px; border:1px solid var(--border); background:var(--card); color:var(--accent-dark); cursor:pointer; }
+  .levels small { display:block; font-weight:400; font-size:.82rem; color:var(--muted); }
+  .levels button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .levels button[aria-pressed="true"] small { color:#fff; }
+  .goal { background:var(--accent-soft); border-radius:10px; padding:.9rem 1rem; margin:0; }
+  .days { list-style:none; margin:0; padding:0; }
+  .days li { border-bottom:1px solid var(--border); }
+  .days label, .ready label { display:flex; gap:.8rem; align-items:flex-start; padding:.75rem 0; cursor:pointer; }
+  .days input, .ready input { width:1.4rem; height:1.4rem; margin:.1rem 0 0; accent-color:var(--accent); flex:none; }
+  .days b { color:var(--accent-dark); }
+  .days .detail { display:block; color:var(--muted); font-size:.92rem; }
+  .days li.done .txt { opacity:.65; }
+  .tag { display:inline-block; font-size:.75rem; font-weight:600; padding:.1rem .5rem; border-radius:999px; margin-left:.3rem; }
+  .strength { background:var(--accent); color:#fff; } .hard { background:#a35a1f; color:#fff; } .easy { background:var(--accent-soft); color:var(--accent-dark); }
+  .count { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; margin:1rem 0 0; }
+  .count p { margin:0; font-weight:600; color:var(--accent-dark); }
+  .ex { list-style:none; margin:0 0 1rem; padding:0; }
+  .ex li { display:grid; grid-template-columns:120px minmax(0,1fr); gap:.3rem .9rem; align-items:center; padding:.6rem; border-radius:8px; }
+  .ex li:nth-child(odd) { background:var(--accent-soft); }
+  .pic { display:block; width:120px; aspect-ratio:3/2; padding:0; border:1px solid var(--border); border-radius:6px; background:#fdf6ed; overflow:hidden; cursor:zoom-in; }
+  .pic img { display:block; width:100%; height:100%; object-fit:contain; }
+  .pic img.card-img { object-fit:cover; }
+  .ex .how { display:block; font-size:.9rem; color:var(--muted); }
+  .ex .sets { display:block; font-weight:600; color:var(--accent-dark); font-size:.95rem; }
+  .ready { list-style:none; margin:0 0 1rem; padding:0; }
+  .btns { display:flex; flex-wrap:wrap; gap:.6rem; }
+  .btn { font:inherit; font-size:.95rem; font-weight:600; min-height:44px; padding:.6rem 1.2rem; border-radius:999px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; text-decoration:none; }
+  .btn.sec { background:var(--card); color:var(--accent-dark); }
+  .btn:hover { background:var(--accent-dark); color:#fff; }
+  .field { margin:0 0 1.1rem; } .field label { display:block; font-weight:600; color:var(--accent-dark); margin-bottom:.35rem; }
+  .field textarea { width:100%; min-height:76px; padding:.55rem .7rem; border:1px solid var(--border); border-radius:8px; font:inherit; color:var(--ink); background:#fff; resize:vertical; }
+  .small { font-size:.88rem; color:var(--muted); }
+  :is(button,a,textarea,input):focus-visible { outline:2px solid var(--accent-dark); outline-offset:2px; }
+  dialog { border:0; border-radius:12px; padding:1rem; max-width:min(94vw,640px); background:#fff; color:var(--ink); }
+  dialog::backdrop { background:rgba(18,49,61,.65); }
+  dialog img { display:block; max-width:100%; max-height:70vh; margin:0 auto .8rem; border-radius:8px; }
+  @media (max-width:420px) { .card { padding:1.4rem 1rem 1.5rem; } .ex li { grid-template-columns:104px minmax(0,1fr); padding:.5rem; } .pic { width:104px; } .levels button { font-size:.92rem; } }
+  @media print { .levels, .btns, .notes, .count button, dialog { display:none !important; } .ex li, .days li { break-inside:avoid; } }
+</style>
+
+<section class="hero">
+  <div class="wrap">
+    <a class="page-logo" href="https://siljemerete.github.io/" aria-label="Til forsiden"><img src="images/logo-sm-v3.png" width="84" height="84" alt="Silje Merete Helseveileder"></a>
+    <h1>Treningsplan i tre nivåer</h1>
+    <p>Start der du er, og bygg videre i ditt tempo. Du kan trene i stua, på hytta eller på treningssenter.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="card">
+    <h2>Hvor vil du starte?</h2>
+    <p class="desc">Velg det som passer kroppen og hverdagen din nå. Start heller litt lettere enn for hardt. Du kan alltid gå videre, og du kan alltid gå tilbake.</p>
+    <div class="levels" id="levels" role="group" aria-label="Velg nivå"></div>
+    <div class="goal" id="goal" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Uken din</h2>
+    <p class="desc">Kryss av etter hvert. Bytt gjerne om på dagene, men prøv å ha minst én dag mellom styrkeøktene.</p>
+    <ul class="days" id="days"></ul>
+    <div class="count"><p id="count" aria-live="polite"></p><button type="button" class="btn sec" id="newweek">Start en ny uke</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Styrkeøktene</h2>
+    <p class="desc">Trykk på et bilde for å se det større.</p>
+    <div class="place-switch" id="place" role="group" aria-label="Velg hvor du trener">
+      <button type="button" data-v="home">Hjemme<span id="homekit"></span></button>
+      <button type="button" data-v="gym">Treningssenter<span>Apparater og vekter</span></button>
+    </div>
+    <div class="figure-switch" id="fig" role="group" aria-label="Velg figurer i bildene">
+      <span>Figurer:</span><button type="button" data-v="k">Kvinne</button><button type="button" data-v="m">Mann</button>
+    </div>
+    <div class="meta" id="how"></div>
+    <div id="sessions"></div>
+    <div id="extra"></div>
+    <a class="bank-button" id="bank" href="https://siljemerete.github.io/ovelsesbank.html"><span>Gå til øvelsesbanken<small>Vil du bytte en øvelse? Velg en annen fra samme gruppe</small></span><span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="card message-card">
+    <h2 id="readyh"></h2>
+    <p id="readyp"></p>
+    <ul class="ready" id="ready"></ul>
+    <div class="btns" id="next"></div>
+  </section>
+
+  <section class="card">
+    <h2>Slik øker du</h2>
+    <ul class="plain-list">
+      <li><strong>Først flere repetisjoner.</strong> Gå fra nedre til øvre del av det som står på øvelsen.</li>
+      <li><strong>Så litt mer vekt.</strong> Når du klarer øvre del i alle settene med god teknikk, øker du litt og begynner på færre repetisjoner igjen.</li>
+      <li><strong>Er vektene hjemme for lette?</strong> Senk sakte i 3 sekunder, eller bytt til ett bein eller én arm.</li>
+      <li><strong>Stopp mens du kunne tatt 1–3 repetisjoner til.</strong> Du trenger ikke trene til du er helt tom.</li>
+    </ul>
+    <p><strong>Travel uke?</strong> Gjør én runde, eller gå ned et nivå. Det teller, det også.</p>
+  </section>
+
+  <section class="card notes">
+    <h2>Mine notater</h2>
+    <p class="desc">Skriv så mye eller lite du vil. Send det gjerne til meg, så kan vi snakke om det i neste samtale.</p>
+    <div class="field"><label for="n-good">Hva fungerte for deg denne uka?</label><textarea id="n-good"></textarea></div>
+    <div class="field"><label for="n-weights">Hvilke vekter eller varianter brukte du?</label><textarea id="n-weights"></textarea></div>
+    <div class="field"><label for="n-next">Hva er ditt neste lille skritt?</label><textarea id="n-next"></textarea></div>
+    <div class="btns"><button type="button" class="btn" id="send">Send til Silje Merete</button><button type="button" class="btn sec" id="copy">Kopier teksten</button></div>
+    <p class="small" id="msg" role="status"></p>
+    <p class="small">«Send» åpner e-posten din med teksten ferdig utfylt til silje.merete.binder@gmail.com. Kryssene og notatene lagres bare i nettleseren på denne enheten.</p>
+  </section>
+
+  <section class="card caution-card">
+    <h2>Viktige forholdsregler</h2>
+    <ul class="plain-list">
+      <li>Ingen øvelser skal gjøre vondt i ledd. Gjør bevegelsen mindre, velg en annen variant, eller hopp over øvelsen hvis noe kjennes feil.</li>
+      <li>Har du hjerte- eller karsykdom, høyt blodtrykk, skader eller andre helseplager, snakk med lege eller fysioterapeut før du begynner med tung styrke eller harde intervaller.</li>
+      <li>Sjekk at strikken sitter godt fast, og at stolen står stødig.</li>
+      <li>Stopp og ta kontakt med lege hvis du får brystsmerter, uvanlig tungpust eller blir svimmel.</li>
+    </ul>
+  </section>
+
+  <div class="print-box" id="printbox" hidden><p>Vil du ha planen på papir? Velg nivå og sted først.</p><button type="button" class="print-button" id="print">Skriv ut</button></div>
+  <a class="home-link" href="https://siljemerete.github.io/">Se hjemmesiden min →</a>
+</main>
+
+<footer class="closing">Små skritt. Dine mål, ditt tempo.<br><strong>Du trenger ikke gjøre det alene.</strong></footer>
+
+<dialog id="big" aria-label="Større bilde"><img id="bigimg" alt=""><button type="button" class="btn" id="close">Lukk</button></dialog>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Bilder: [lite kvinne, stort kvinne, lite mann, stort mann, utsnitt av kort i prosent]
+  const u = (n, p) => [`ukeplan-${n}-${p}`, `ukeplan-${n}-stor`, `ukeplan-mann-${n}-${p}`, `ukeplan-mann-${n}-stor`];
+  const b = (n, p) => [`bank-${n}-k-${p}`, `bank-${n}-k-stor`, `bank-${n}-${p}`, `bank-${n}-stor`];
+  const img = n => 'images/' + n + '.jpg';
+  const H = 'hjemme', S = 'senter';
+  const P = {
+    stol: ['styrke-mini-1-kneboy', 'styrke-mini-1-kneboy', 'ukeplan-mann-kneboy-hjemme', 'ukeplan-mann-kneboy-stor', 47],
+    vegg: ['styrke-mini-2-armhevinger', 'styrke-mini-2-armhevinger', 'ukeplan-mann-bryst-hjemme', 'ukeplan-mann-bryst-stor', 48],
+    bro: ['styrke-mini-3-seteloft', 'styrke-mini-3-seteloft', 'ukeplan-mann-hipthrust-hjemme', 'ukeplan-mann-hipthrust-stor', 43],
+    bird: ['bank-birddog', 'styrke-mini-4-birddog', 'bank-birddog-m', 'bank-birddog-m-stor'],
+    bug: ['bank-deadbug-k', 'bank-deadbug-k-stor', 'bank-deadbug', 'bank-deadbug-stor'],
+    press: ['bank-beinpress-k-senter', 'bank-beinpress-k-stor', 'bank-beinpress', 'bank-beinpress-stor'],
+    pull: p => ['bank-pullups-k-' + p, 'bank-pullups-k-stor', 'ukeplan-mann-pullups-' + p, 'ukeplan-mann-pullups-stor'],
+    farmer: p => ['bank-farmerswalk-k-' + p, 'bank-farmerswalk-k-stor', 'ukeplan-mann-farmerswalk-' + p, 'ukeplan-mann-farmerswalk-stor']
+  };
+  // Hver øvelse: [navn, forklaring, mengde, bilde]
+  const bird = ['Bird dog', 'På alle fire: strekk ut motsatt arm og bein, og hold hoften stabil.', '6–8 per side', P.bird];
+  const bug = ['Dead bug', 'Senk motsatt arm og bein rolig. Korsryggen skal ligge mot gulvet.', '6–8 per side', P.bug];
+  const bro = ['Seteløft', 'Press føttene ned, løft hoften rolig og klem setet på toppen.', '10–15 rep', P.bro];
+  const planke = p => ['Planke', 'På knærne eller med strake bein. Rett linje fra hode til knær eller hæler.', '20–40 sek', u('planke', p)];
+  const side = p => ['Sideplanke', 'Start på knærne. For mer: strake bein.', '20–30 sek per side', u('sideplanke', p)];
+  const hev = p => ['Sidehev', 'Lette vekter. Løft armene ut til siden til skulderhøyde.', '10–15 rep', b('sidehev', p)];
+  const L = [
+    { name: 'Første skritt', sub: 'Kom i gang', kit: 'Uten utstyr',
+      goal: '<strong>Passer for deg som</strong> trener lite nå, eller har hatt en pause. Målet er å bli kjent med øvelsene og kjenne at du mestrer dem, ikke å bli ordentlig sliten.',
+      how: '<strong>Slik gjør du det:</strong> 2–5 minutter rolig oppvarming, så 1–2 runder med øvelsene. Den første uka holder det med én runde. Ta en kort pause når du bytter øvelse.',
+      days: [['Økta di', 's', '10–20 min hjemme eller på senter'], ['Gåtur', 'r', '15–20 min i et tempo du kan snakke i'], ['Hvile', 'r', 'Eller litt rolig tøying'], ['Økta di', 's', 'Samme økt en gang til'], ['Rolig bevegelse', 'r', 'En kort tur, eller trappa i stedet for heisen'], ['Noe du liker', 'l', 'Tur, dans, hagearbeid eller lek'], ['Hvile', 'r', 'Kroppen bygger seg opp når du hviler']],
+      s: { home: [['Økta di', [
+          ['Knebøy til stol', 'Sett deg kontrollert ned mot stolen, og reis deg opp igjen.', '10–12 rep', P.stol],
+          ['Armhevinger mot vegg eller benk', 'Jo mer oppreist du står, jo lettere blir det.', '8–12 rep', P.vegg], bro, bird, bug,
+          ['Roing med strikk (hvis du har)', 'Sitt på gulvet med strikken rundt føttene. Trekk albuene bakover.', '10–12 rep', b('foroverroing', H)]]]],
+        gym: [['Økta di', [
+          ['Beinpress', 'Senk til knærne er rundt 90 grader, og press opp uten å låse knærne.', '10–12 rep', P.press],
+          ['Sittende roing', 'Trekk albuene bakover og skulderbladene mot hverandre.', '10–12 rep', u('roing', S)],
+          ['Skrå brystpress med manualer', 'Lette manualer og benken på 30–45 grader.', '10–12 rep', b('skraabryst', S)], bro, bird, bug]]] },
+      extra: '<p><strong>Ny på treningssenter?</strong> Be gjerne en ansatt om hjelp til å stille inn apparatene første gang. Velg lett vekt og bli kjent med bevegelsen.</p>',
+      ready: ['Jeg har gjort to styrkeøkter i uka i omtrent fire uker', 'Jeg klarer to runder med god teknikk', 'Øvelsene kjennes trygge, og jeg har lyst på litt mer'] },
+    { name: 'Finn rytmen', sub: 'Bygg videre', kit: 'Manualer, strikk og stol',
+      goal: '<strong>Passer for deg som</strong> er aktiv, men ikke trener helt jevnlig. Målet er en fast rytme, to ulike økter og litt mer motstand.',
+      how: '<strong>Slik gjør du det:</strong> 5–10 minutter oppvarming, så 2–3 sett av hver øvelse. Hvil 1–2 minutter mellom settene. Er seks øvelser mye, start med de fire første.',
+      days: [['Økt A', 's', '30–40 min'], ['Gåtur', 'r', '20–40 min i rolig tempo'], ['Bli varm og andpusten', 'k', '25–40 min rask gange, sykkel, svømming eller dans'], ['Hvile', 'r', 'Eller lett aktivitet'], ['Økt B', 's', '30–40 min'], ['Tur eller noe du liker', 'l', 'Gjerne litt lengre enn vanlig'], ['Rolig dag', 'r', 'Hvile, pust og lad opp']],
+      s: { home: [['Økt A', [
+          ['Knebøy med manual eller kettlebell', 'Hold vekten foran brystet, gjerne ned mot en stol.', '8–12 rep', u('kneboy', H)],
+          ['Seteløft mot sofaen', 'Skuldrene mot sofaen, gjerne med en manual på hoftene.', '10–15 rep', u('hipthrust', H)],
+          ['Push-ups mot benk', 'Mot kjøkkenbenken eller en stødig benk.', '8–12 rep', u('bryst', H)],
+          ['Roing med manual', 'Én arm av gangen med støtte på en stol.', '8–12 per arm', u('roing', H)],
+          ['Skulderpress', 'Med manualer eller strikk. Unngå å svaie i korsryggen.', '8–12 rep', u('skulderpress', H)], planke(H)]],
+        ['Økt B', [
+          ['Step-up på stol', 'Bruk en stødig stol eller et trappetrinn. Kontrollert ned igjen.', '8–12 per bein', u('enbens', H)],
+          ['Rumensk markløft med manualer', 'Skyv hoftene bakover med rett rygg og nesten strake bein.', '8–12 rep', u('markloft', H)],
+          ['Skrå brystpress med manualer', 'Ryggen mot en step-kasse eller noen puter.', '8–12 rep', b('skraabryst', H)],
+          ['Nedtrekk med strikk', 'Strikken festet øverst i døra.', '10–15 rep', u('nedtrekk', H)], hev(H), side(H)]]],
+        gym: [['Økt A', [
+          ['Beinpress', 'Senk til knærne er rundt 90 grader, og press opp uten å låse knærne.', '8–12 rep', P.press],
+          ['Hip thrust', 'Ryggen mot en benk og stang over hoftene. Start lett.', '8–12 rep', u('hipthrust', S)],
+          ['Skrå brystpress med manualer', 'Benken på 30–45 grader.', '8–12 rep', b('skraabryst', S)],
+          ['Sittende roing', 'Trekk albuene bakover og skulderbladene mot hverandre.', '8–12 rep', u('roing', S)],
+          ['Skulderpress', 'Hold magen lett aktiv og unngå å svaie i korsryggen.', '8–12 rep', u('skulderpress', S)], planke(S)]],
+        ['Økt B', [
+          ['Utfall med manualer', 'Ta et steg fram eller bak, og senk bakre kne rolig mot gulvet.', '8–12 per bein', u('enbens', S)],
+          ['Leg curl i apparat', 'Bøy knærne kontrollert, og senk sakte.', '8–12 rep', b('legcurl', S)],
+          ['Benkpress', 'Senk kontrollert mot brystet. Start med lett stang, eller bruk manualer.', '8–12 rep', u('bryst', S)],
+          ['Nedtrekk', 'Trekk stanga ned mot øvre del av brystet.', '8–12 rep', u('nedtrekk', S)], hev(S), side(S)]]] },
+      extra: '<p><strong>Kondisjonsøkta</strong> trenger ikke være hard. Du skal bli varm og litt andpusten, men fortsatt kunne snakke.</p>',
+      ready: ['Jeg har fått til to styrkeøkter de fleste ukene i 6–8 uker', 'Jeg klarer øvre del av repetisjonene med god teknikk', 'Jeg henter meg godt inn mellom øktene'] },
+    { name: 'Sterk videre', sub: 'Tren tyngre', kit: 'Tyngre vekter',
+      goal: '<strong>Passer for deg som</strong> har trent jevnlig en stund og kjenner øvelsene. Målet er å bli sterkere, med tyngre vekter og nok hvile.',
+      how: '<strong>Slik gjør du det:</strong> 5–10 minutter oppvarming og et lett oppvarmingssett, så 3 sett av de fire første øvelsene og 2–3 sett av resten. Hvil 1,5–2 minutter mellom settene. Har du ikke tunge nok vekter hjemme, ta 8–15 repetisjoner og senk sakte.',
+      days: [['Økt A', 's', '45–60 min'], ['Rolig aktivitet', 'r', '30–60 min gåtur'], ['Korte intervaller', 'i', '4 × 3 min ganske hardt, 2 min rolig mellom. Varm opp i 10 min'], ['Hvile', 'r', 'Yoga, mobilitet eller rolig gåtur'], ['Økt B', 's', '45–60 min'], ['Langtur eller noe du liker', 'l', 'Gjerne en time eller mer ute'], ['Hvile', 'r', 'Hvile er en del av programmet']],
+      s: { home: [['Økt A', [
+          ['Bulgarsk utfall', 'Bakre fot på en stol eller sofa, senk deg rett ned.', '6–8 per bein', b('bulgarsk', H)],
+          ['Rumensk markløft med tunge manualer', 'For mer: markløft på ett bein.', '6–8 rep', u('markloft', H)],
+          ['Push-ups', 'Gå fra benken på bildet til knærne, og så til gulvet.', '6–12 rep', u('bryst', H)],
+          ['Roing med tung manual', 'Én arm av gangen med støtte på en stol.', '6–8 per arm', u('roing', H)],
+          ['Skulderpress', 'Stående eller sittende.', '6–8 rep', u('skulderpress', H)],
+          ['Farmer’s walk', 'Kettlebells, manualer eller tunge handleposer. Gå rolig med rak rygg.', '30–40 m', P.farmer(H)]]],
+        ['Økt B', [
+          ['Step-up med manualer', 'Stødig stol eller trappetrinn. Senk deg sakte.', '6–8 per bein', u('enbens', H)],
+          ['Leg curl på håndkle', 'Hælene på et håndkle på glatt gulv. Løft hoftene og dra hælene inn.', '8–12 rep', b('legcurl', H)],
+          ['Skrå brystpress med manualer', 'Ryggen mot en step-kasse eller noen puter.', '6–8 rep', b('skraabryst', H)],
+          ['Pull-ups i dørstang', 'Start med å henge, eller senk deg sakte ned. Nedtrekk med strikk er også fint.', 'Så mange du klarer pent', P.pull(H)], hev(H), side(H)]]],
+        gym: [['Økt A', [
+          ['Knebøy med stang', 'Sett deg ned og litt bakover. Knærne følger tærne.', '6–8 rep', u('kneboy', S)],
+          ['Rumensk markløft med stang', 'Skyv hoftene bakover med rett rygg. Hold stanga tett inntil beina.', '6–8 rep', u('markloft', S)],
+          ['Benkpress', 'Senk kontrollert mot brystet. Bruk sikring eller få hjelp når det er tungt.', '6–8 rep', u('bryst', S)],
+          ['Foroverbøyd roing med stang', 'Bøy i hoftene med rett rygg, og trekk stanga mot navlen.', '6–8 rep', b('foroverroing', S)],
+          ['Skulderpress', 'Hold magen lett aktiv og unngå å svaie i korsryggen.', '6–8 rep', u('skulderpress', S)],
+          ['Farmer’s walk', 'Gå rolig med en tung vekt i hver hånd, med rak rygg.', '30–40 m', P.farmer(S)]]],
+        ['Økt B', [
+          ['Bulgarsk utfall', 'Bakre fot på en benk, senk deg rett ned.', '6–8 per bein', b('bulgarsk', S)],
+          ['Hip thrust', 'Ryggen mot en benk og stang over hoftene. Klem setet på toppen.', '6–8 rep', u('hipthrust', S)],
+          ['Skrå brystpress med manualer', 'Benken på 30–45 grader.', '6–8 rep', b('skraabryst', S)],
+          ['Pull-ups eller nedtrekk', 'Bruk strikk eller apparat for hjelp hvis det er for tungt.', '6–8 rep', P.pull(S)], hev(S), side(S)]]] },
+      extra: '<p><strong>Intervallene:</strong> ganske hardt er omtrent 7 av 10. Du kan si noen få ord, men ikke føre en samtale.</p>',
+      ready: ['Jeg øker litt i vekt eller repetisjoner over tid', 'Jeg har minst én rolig dag i uka og sover godt nok', 'Jeg trener fordi det gir meg noe, ikke fordi jeg må'] }
+  ];
+  const DAY = ['Mandag', 'Tirsdag', 'Onsdag', 'Torsdag', 'Fredag', 'Lørdag', 'Søndag'];
+  const TAG = { s: ['Styrke', 'strength'], r: ['Rolig', 'easy'], l: ['Lyst', 'easy'], k: ['Kondisjon', 'hard'], i: ['Intervall', 'hard'] };
+  const KEY = 'treningsplan-3-nivaer';
+  let st = { level: 0, place: 'home', fig: 'k', done: {}, ready: {}, notes: {} };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  if (!L[st.level]) st.level = 0;
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  let undo = null;
+
+  const press = (box, v) => box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === String(v)));
+  const doneCount = () => DAY.filter((_, i) => st.done[st.level + '-' + i]).length;
+
+  function count() {
+    const n = doneCount();
+    $('count').textContent = n === 7 ? '7 av 7 dager. For en uke!' : n + ' av 7 dager';
+    $('newweek').textContent = undo ? 'Angre' : 'Start en ny uke';
+    $('newweek').hidden = !n && !undo;
+  }
+  function drawDays() {
+    $('days').innerHTML = L[st.level].days.map(([t, g, d], i) => {
+      const on = st.done[st.level + '-' + i];
+      return `<li class="${on ? 'done' : ''}"><label><input type="checkbox" id="day-${i}" data-i="${i}" ${on ? 'checked' : ''}><span class="txt"><b>${DAY[i]}</b><br>${t}<span class="tag ${TAG[g][1]}">${TAG[g][0]}</span><span class="detail">${d}</span></span></label></li>`;
+    }).join('');
+    count();
+  }
+  function drawSessions() {
+    const man = st.fig === 'm';
+    $('sessions').innerHTML = L[st.level].s[st.place].map(([h, xs]) => `<h3>${h}</h3><ul class="ex">` + xs.map(([n, how, sets, p]) => {
+      const crop = !man && p[4];
+      return `<li><button type="button" class="pic" data-big="${p[man ? 3 : 1]}" data-n="${n}" aria-label="Se større bilde: ${n}"><img ${crop ? `class="card-img" style="object-position:50% ${crop}%"` : ''} src="${img(p[man ? 2 : 0])}" alt=""></button><span>${n}<span class="how">${how}</span><span class="sets">${sets}</span></span></li>`;
+    }).join('') + '</ul>').join('');
+    $('bank').href = 'https://siljemerete.github.io/ovelsesbank.html?vis=' + (man ? 'mann' : 'kvinne');
+    press($('place'), st.place); press($('fig'), st.fig);
+  }
+  function drawNext() {
+    const l = st.level, all = L[l].ready.every((_, i) => st.ready[l + '-' + i]);
+    $('next').innerHTML = (l < 2 ? `<button type="button" class="btn ${all ? '' : 'sec'}" data-go="${l + 1}">${all ? 'Du er klar! Gå til' : 'Se'} nivå ${l + 2}</button>` : '') + (l ? `<button type="button" class="btn sec" data-go="${l - 1}">Tilbake til nivå ${l}</button>` : '');
+  }
+  function draw() {
+    const l = L[st.level];
+    $('levels').innerHTML = L.map((x, i) => `<button type="button" data-v="${i}"><small>Nivå ${i + 1}</small>${x.name}<small>${x.sub}</small></button>`).join('');
+    press($('levels'), st.level);
+    $('goal').innerHTML = l.goal; $('how').innerHTML = l.how; $('extra').innerHTML = l.extra; $('homekit').textContent = l.kit;
+    $('readyh').textContent = st.level < 2 ? 'Klar for neste nivå?' : 'Hold det gående';
+    $('readyp').textContent = st.level < 2 ? 'Det er ingen hast. Når du kan krysse av på alle tre, er det et godt tidspunkt å gå videre.' : 'Her kan du bli så lenge du vil. Varier gjerne noen øvelser hver 4.–8. uke, men behold noen faste, så du ser fremgangen.';
+    $('ready').innerHTML = l.ready.map((t, i) => `<li><label><input type="checkbox" id="ready-${i}" data-i="${i}" ${st.ready[st.level + '-' + i] ? 'checked' : ''}><span>${t}</span></label></li>`).join('');
+    drawDays(); drawSessions(); drawNext();
+  }
+  const go = n => { st.level = n; undo = null; save(); draw(); };
+
+  $('levels').onclick = e => { const x = e.target.closest('button'); if (x) { go(+x.dataset.v); $('levels').children[st.level].focus(); } };
+  $('next').onclick = e => { const x = e.target.closest('button'); if (x) { go(+x.dataset.go); $('levels').scrollIntoView({ block: 'center' }); $('levels').children[st.level].focus({ preventScroll: true }); } };
+  $('place').onclick = e => { const x = e.target.closest('button'); if (x) { st.place = x.dataset.v; save(); drawSessions(); } };
+  $('fig').onclick = e => { const x = e.target.closest('button'); if (x) { st.fig = x.dataset.v; save(); drawSessions(); } };
+  $('days').onchange = e => { st.done[st.level + '-' + e.target.dataset.i] = e.target.checked; e.target.closest('li').classList.toggle('done', e.target.checked); undo = null; save(); count(); };
+  $('ready').onchange = e => { st.ready[st.level + '-' + e.target.dataset.i] = e.target.checked; save(); drawNext(); };
+  $('newweek').onclick = () => {
+    if (undo) { st.done = undo; undo = null; }
+    else { undo = { ...st.done }; DAY.forEach((_, i) => delete st.done[st.level + '-' + i]); }
+    save(); drawDays();
+  };
+  $('sessions').onclick = e => { const x = e.target.closest('.pic'); if (x) { $('bigimg').src = img(x.dataset.big); $('bigimg').alt = x.dataset.n + ': illustrasjon med silhuetter'; $('big').showModal(); } };
+  $('close').onclick = () => $('big').close();
+  $('big').onclick = e => { if (e.target === $('big')) $('big').close(); };
+
+  const NOTES = ['n-good', 'n-weights', 'n-next'];
+  NOTES.forEach(id => { $(id).value = st.notes[id] || ''; $(id).oninput = () => { st.notes[id] = $(id).value; save(); }; });
+  const text = () => [`Treningsplan, nivå ${st.level + 1}: ${L[st.level].name}`, `Sted: ${st.place === 'home' ? 'hjemme' : 'treningssenter'}`, `Denne uka: ${doneCount()} av 7 dager`, ''].concat(NOTES.map(id => document.querySelector(`label[for=${id}]`).textContent + '\n' + ($(id).value.trim() || '-') + '\n')).join('\n');
+  $('send').onclick = () => { location.href = 'mailto:silje.merete.binder@gmail.com?subject=' + encodeURIComponent('Treningsplanen min, nivå ' + (st.level + 1)) + '&body=' + encodeURIComponent(text()); };
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(text()); $('msg').textContent = 'Teksten er kopiert.'; } catch (e) { $('msg').textContent = 'Fikk ikke kopiert. Merk teksten i feltene og kopier selv.'; } };
+  $('printbox').hidden = window.self !== window.top;
+  $('print').onclick = () => window.print();
+  draw();
+}
+</script>
+</body>
+</html>
