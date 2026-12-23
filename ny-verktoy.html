@@ -1,0 +1,1692 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verktøy | Silje Merete SMART Helseveiledning</title>
+<meta name="description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet. Digital oppfølging, med mulighet for fysisk møte i Drammen.">
+<meta property="og:title" content="Silje Merete SMART Helseveiledning">
+<meta property="og:description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siljemerete.github.io/images/apple-touch-icon-sm-v3.png">
+<meta property="og:url" content="https://siljemerete.github.io/verktoy.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Silje Merete SMART Helseveiledning">
+<meta name="twitter:description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet.">
+<meta name="twitter:image" content="https://siljemerete.github.io/images/apple-touch-icon-sm-v3.png">
+<meta name="theme-color" content="#1f3c5c">
+<link rel="icon" href="images/favicon-sm-v3-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon-sm-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f8fb;
+    --card: #ffffff;
+    --ink: #16283a;
+    --muted: #55697c;
+    --accent: #386ba0;
+    --accent-dark: #1f3c5c;
+    --accent-soft: #e7f0f8;
+    --push: #c9823f;
+    --push-soft: #faf1e2;
+    --border: #d6e3ee;
+    --shadow: 0 1px 3px rgba(22, 40, 58, 0.08), 0 1px 2px rgba(22, 40, 58, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* Top navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(246, 248, 247, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 1.02rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .brand-name span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  nav.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+  }
+
+  nav.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 0.25rem 0.1rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav.site-nav a:hover {
+    color: var(--accent-dark);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(440px, 82vh, 760px);
+    background-image:
+      linear-gradient(180deg, rgba(15, 28, 45, 0.12) 0%, rgba(15, 28, 45, 0.32) 55%, rgba(15, 28, 45, 0.82) 100%),
+      url('images/hero-havet.jpg');
+    background-size: cover;
+    background-position: center 38%;
+    overflow: hidden;
+    padding: 3rem 0 4.5rem;
+  }
+
+  .hero-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.55) 58%, transparent 80%);
+    background-size: 300% 300%;
+    mix-blend-mode: overlay;
+    animation: hero-shine-sweep 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes hero-shine-sweep {
+    0% { background-position: 0% 10%; }
+    50% { background-position: 100% 90%; }
+    100% { background-position: 0% 10%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-shine { animation: none; }
+  }
+
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    line-height: 0;
+  }
+
+  .hero-wave svg {
+    display: block;
+    width: 100%;
+    height: 56px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    text-align: left;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.1rem;
+  }
+
+  .stat-badge {
+    display: inline-flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .stat-number {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent-dark);
+  }
+
+  .stat-label {
+    margin: 0.2rem 0 0;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(10, 22, 36, 0.45);
+    text-wrap: balance;
+  }
+
+  .hero p.tagline {
+    margin: 0 0 0.75rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.4);
+    font-size: 1.08rem;
+  }
+
+  .hero p.value-prop {
+    margin: 0 0 1.5rem;
+    color: #fff;
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero-content { text-align: center; max-width: 100%; }
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+  }
+
+  .cta-button:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  /* Sections */
+  .card-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.85rem 1.85rem 2.1rem;
+    margin: 2.25rem 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5rem;
+  }
+
+  .card-section:nth-of-type(even):not(.invest-section) {
+    background: var(--accent-soft);
+  }
+
+  .card-section:nth-of-type(even):not(.invest-section) .service-card {
+    background: #fff;
+  }
+
+  .kicker {
+    margin: 0 0 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .invest-section .kicker,
+  .hero .kicker {
+    color: var(--accent-soft);
+  }
+
+  .card-section h2 {
+    margin-top: 0;
+    color: var(--accent-dark);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .card-section p {
+    margin: 0.6rem 0;
+  }
+
+  .card-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-section a.inline-link {
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  .invest-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    text-align: center;
+  }
+
+  .invest-section > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .invest-section::before,
+  .invest-section::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .invest-section::before {
+    background: #3d8ce0;
+    top: -140px;
+    left: -100px;
+    animation: aurora-drift-1 7s ease-in-out infinite alternate;
+  }
+
+  .invest-section::after {
+    background: #7fc0f0;
+    bottom: -160px;
+    right: -110px;
+    animation: aurora-drift-2 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora-drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(140px, 90px) scale(1.35); }
+  }
+
+  @keyframes aurora-drift-2 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-130px, -80px) scale(1.3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .invest-section::before,
+    .invest-section::after {
+      animation: none;
+    }
+  }
+
+  .invest-section h2,
+  .invest-section p {
+    color: #fff;
+  }
+
+  .invest-section p {
+    max-width: 56ch;
+    margin-inline: auto;
+  }
+
+  .invest-section .cta-button {
+    margin-top: 0.75rem;
+    background: #fff;
+    color: var(--accent-dark);
+    border-color: #fff;
+  }
+
+  .invest-section .cta-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+  }
+
+  .offer-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    background: linear-gradient(120deg, var(--accent-dark), var(--accent));
+    border-color: var(--accent-dark);
+  }
+
+  .offer-content {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .offer-chip {
+    flex: 0 0 auto;
+    background: var(--push);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--push);
+  }
+
+  .offer-text h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .offer-text p {
+    margin: 0.15rem 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+  }
+
+  .offer-banner .cta-button {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--accent-dark);
+    border-color: #fff;
+    white-space: nowrap;
+  }
+
+  .offer-banner .cta-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+  }
+
+  @media (max-width: 560px) {
+    .offer-banner { justify-content: center; text-align: center; }
+    .offer-content { flex-direction: column; gap: 0.5rem; }
+  }
+
+  section.card-section.offer-banner.offer-calm {
+    background: #fbf8f3;
+    border: 1px solid #e6dccd;
+    box-shadow: none;
+  }
+
+  .offer-calm .offer-text h2 { color: var(--accent-dark); }
+  .offer-calm .offer-text p { color: var(--muted); }
+
+  .offer-banner.offer-calm .cta-button {
+    background: transparent;
+    color: var(--accent-dark);
+    border: 1.5px solid var(--accent-dark);
+  }
+
+  .offer-banner.offer-calm .cta-button:hover {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent-dark);
+  }
+
+  section.card-section.offer-banner.offer-12 {
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+  }
+
+  .offer-12 .offer-text h2 { color: var(--accent-dark); }
+  .offer-12 .offer-text p { color: var(--ink); }
+  .offer-12 .offer-text s { color: var(--muted); text-decoration-color: rgba(85, 105, 124, 0.5); }
+
+  .offer-12 .cta-button {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent-dark);
+  }
+
+  .offer-12 .cta-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .julekalender-cta {
+    margin: 2.25rem 0;
+    text-align: center;
+  }
+
+  .julekalender-cta-link {
+    display: inline-block;
+    max-width: 100%;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    background: #f6efdd;
+    border: 4px double #b23a3a;
+    border-radius: 4px;
+    color: #7a1414;
+    padding: 1.6rem 3.25rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(43, 35, 24, 0.10);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .julekalender-cta-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(43, 35, 24, 0.18);
+  }
+
+  .julekalender-cta-title {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .julekalender-cta-sub {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.02rem;
+    color: #6d5f47;
+  }
+
+  @media (max-width: 560px) {
+    .julekalender-cta-link { padding: 1.3rem 1.6rem; }
+    .julekalender-cta-title { font-size: 1.55rem; }
+    .julekalender-cta-sub { font-size: 0.92rem; }
+  }
+
+  /* Om meg */
+  #om-meg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  #om-meg::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    background: url('images/vannmerke-blomst-v2.png') center / contain no-repeat;
+    opacity: 0.31;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #om-meg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-grid {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .photo-placeholder,
+  .profile-photo {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 180px;
+    border-radius: 16px;
+  }
+
+  .photo-placeholder {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    border: 2px dashed var(--border);
+  }
+
+  .profile-photo {
+    object-fit: cover;
+    border: 4px solid var(--accent-soft);
+    box-shadow: var(--shadow);
+  }
+
+  .about-text {
+    flex: 1 1 320px;
+  }
+
+  .credential-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding: 0.6rem 1.1rem;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .credential-badge:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(31, 60, 92, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .credential-badge strong {
+    color: var(--accent-dark);
+  }
+
+  .credential-badge:hover strong {
+    color: #fff;
+  }
+
+  .credential-badge svg {
+    flex: 0 0 auto;
+    transition: stroke 0.15s ease;
+  }
+
+  .credential-badge:hover svg {
+    stroke: #fff;
+  }
+
+  .badge-arrow {
+    margin-left: 0.1rem;
+    font-weight: 700;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .badge-row .credential-badge {
+    margin-top: 0;
+  }
+
+  .story-badge {
+    background: var(--push-soft);
+    border-color: var(--push);
+  }
+
+  .story-badge:hover {
+    background: var(--push);
+    color: #fff;
+  }
+
+  .flower-icon {
+    vertical-align: -3px;
+  }
+
+  .edu-toggle {
+    margin-top: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .edu-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.85rem 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .edu-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .edu-toggle > summary .chevron {
+    transition: transform 0.15s ease;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .edu-toggle[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  .edu-toggle-body {
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .edu-toggle-body p {
+    margin: 0.6rem 0 0;
+  }
+
+  .edu-toggle-body p:first-child {
+    margin-top: 0;
+  }
+
+  /* Service and resource cards */
+  .service-grid,
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 0.9rem;
+  }
+
+  .service-card {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+
+  .card-icon {
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .method-highlight {
+    position: relative;
+    overflow: hidden;
+    grid-column: 1 / -1;
+    background: var(--accent-dark);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .method-highlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .method-highlight::before,
+  .method-highlight::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .method-highlight::before {
+    background: #3d8ce0;
+    top: -140px;
+    left: -100px;
+    animation: aurora-drift-1 7s ease-in-out infinite alternate;
+  }
+
+  .method-highlight::after {
+    background: #7fc0f0;
+    bottom: -160px;
+    right: -110px;
+    animation: aurora-drift-2 9s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .method-highlight::before,
+    .method-highlight::after {
+      animation: none;
+    }
+  }
+
+  .method-highlight .card-icon {
+    margin-bottom: 0;
+    flex: 0 0 auto;
+  }
+
+  .method-highlight h3,
+  .method-highlight p {
+    color: #fff;
+  }
+
+  .method-highlight h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .method-highlight p {
+    font-size: 0.98rem;
+    max-width: 56ch;
+  }
+
+  @media (max-width: 560px) {
+    .method-highlight { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  }
+
+  .resource-card {
+    display: block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .resource-toggle {
+    margin-top: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .resource-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .resource-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resource-toggle > summary .chevron {
+    transition: transform 0.15s ease;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .resource-toggle[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  .resource-toggle-body {
+    padding: 1.1rem 1.1rem 1.25rem;
+  }
+
+  .resource-subhead {
+    margin: 1.5rem 0 0;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .resource-subhead:first-child { margin-top: 0; }
+
+  .resource-subhead span {
+    margin-left: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .resource-subhead span::before { content: "· "; }
+
+  .resource-toggle .coming-soon {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Helhetlig helse-modellen */
+  .health-model {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .health-model-figure {
+    margin: 0;
+  }
+
+  .health-model-figure img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 0 auto;
+    mix-blend-mode: multiply;
+  }
+
+  .health-model-balance {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .health-model-balance h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 640px) {
+    .health-model {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Livsfaser: bilde med tekst under */
+  .life-phases {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 2.25rem 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5rem;
+  }
+
+  .life-phases-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .life-phases-text {
+    padding: 1.6rem 1.85rem 1.85rem;
+    text-align: center;
+  }
+
+  .life-phases h2 {
+    margin: 0 auto 0.6rem;
+    max-width: 30ch;
+    color: var(--accent-dark);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .life-phases p {
+    margin: 0.5rem auto 0;
+    max-width: 60ch;
+  }
+
+  .life-phases p.kicker {
+    margin: 0 auto 0.35rem;
+  }
+
+  @media (min-width: 720px) {
+    .life-phases {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: stretch;
+    }
+    .life-phases-photo {
+      height: 100%;
+      min-height: 320px;
+      aspect-ratio: auto;
+      object-position: 30% center;
+      order: 2;
+    }
+    .life-phases-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 2rem 2.1rem;
+      text-align: left;
+    }
+    .life-phases h2,
+    .life-phases p,
+    .life-phases p.kicker {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .life-phases-text { padding: 1.3rem 1.25rem 1.5rem; }
+    .life-phases h2 { font-size: 1.3rem; }
+  }
+
+  .quote-card {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin: 1.75rem 0;
+    text-align: center;
+  }
+
+  .quote-card blockquote {
+    margin: 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--accent-dark);
+    max-width: 42ch;
+    margin-inline: auto;
+  }
+
+  .quote-label {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .resource-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1rem;
+  }
+
+  .resource-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .resource-card .note {
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .contact-card {
+    margin: 1rem 0 0;
+  }
+
+  .kontakt-grid {
+    display: flex;
+    gap: 1.75rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .kontakt-text {
+    flex: 1 1 320px;
+  }
+
+  .kontakt-qr {
+    flex: 0 0 auto;
+    width: 170px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 560px) {
+    .kontakt-grid { justify-content: center; }
+    .kontakt-qr { margin: 0.5rem auto 0; }
+  }
+
+  .contact-name {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+  }
+
+  .contact-detail {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .tjenester-photo {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .footer-wave {
+    line-height: 0;
+    margin-top: 2rem;
+  }
+
+  .footer-wave svg {
+    display: block;
+    width: 100%;
+    height: 48px;
+  }
+
+  footer.closing {
+    margin: 0;
+    text-align: center;
+    padding: 1.5rem 1.25rem 2rem;
+    background: var(--accent-soft);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  footer.closing strong {
+    color: var(--accent-dark);
+  }
+
+  @media (max-width: 560px) {
+    .nav-wrap { justify-content: center; text-align: center; }
+    .hero h1 { font-size: 1.6rem; }
+  }
+  /* ---- Rolig, lys stil med serif-overskrifter (som 12-ukers-siden) ---- */
+  :root {
+    --bg: #f7f9fc;
+    --ink: #111827;
+    --muted: #5b6575;
+    --blue: #1f5fd1;
+    --border: #e4e8ef;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  h1, h2, h3:not(.resource-subhead), .quote-card blockquote {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .site-header {
+    background: rgba(247, 249, 252, 0.92);
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 1px 6px rgba(22, 40, 58, 0.15);
+  }
+
+  .brand { gap: 0.7rem; }
+
+  .brand {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .brand-name span { color: var(--blue); font-style: italic; font-weight: 400; }
+
+  /* Mobil/nettbrett: teksten nederst på bildet, ansikt og overkropp synlig */
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 153vw;
+    padding: 2rem 0 4.25rem;
+    background-color: #5b6470;
+    background-image:
+      linear-gradient(180deg, rgba(15, 28, 45, 0) 30%, rgba(15, 28, 45, 0.45) 55%, rgba(15, 28, 45, 0.8) 100%),
+      url('images/hero-havet.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 150% auto;
+    background-position: center, left 71% top -46vw;
+  }
+
+  .hero-content {
+    max-width: 860px;
+    text-align: left;
+  }
+
+  .hero h1 { max-width: 18ch; }
+
+  /* PC: teksten til venstre, Silje Merete til høyre */
+  @media (min-width: 900px) {
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 66vw;
+      max-height: none;
+      padding: 3rem 0 4.5rem;
+      background-image:
+        linear-gradient(90deg, rgba(15, 28, 45, 0.55) 0%, rgba(15, 28, 45, 0.3) 45%, rgba(15, 28, 45, 0) 62%),
+        url('images/hero-havet.jpg');
+      background-size: 100% 100%, 120% auto;
+      background-position: center, left 0 top -43vw;
+    }
+
+    .hero-content { width: 100%; }
+    .hero-content > *, .hero h1 { max-width: 440px; }
+  }
+
+  .hero .kicker {
+    margin: 0 0 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 8px rgba(10, 22, 36, 0.5);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 1.25rem;
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(10, 22, 36, 0.5);
+    font-size: 2.9rem;
+    line-height: 1.08;
+  }
+
+  .hero h1 em {
+    color: #cfe0ff;
+    font-style: italic;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  .cta-button:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .hero .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  .hero .hero-cta:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+  }
+
+  .hero-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.5);
+  }
+
+  .card-section {
+    border-radius: 18px;
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  }
+
+  .card-section h2 {
+    font-size: 1.85rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .kicker { letter-spacing: 0.14em; }
+
+  @media (max-width: 640px) {
+    .hero-content { text-align: left; }
+    nav.site-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.site-nav::-webkit-scrollbar { display: none; }
+    nav.site-nav a { white-space: nowrap; }
+  }
+
+  @media (max-width: 560px) {
+    .nav-wrap { justify-content: flex-start; text-align: left; padding: 0.7rem 1.25rem; }
+    .hero h1 { font-size: 2.15rem; margin-bottom: 1rem; }
+    .chips { margin-bottom: 1.1rem; }
+    .card-section h2 { font-size: 1.6rem; }
+  }
+  /* ---- Enklere forside ---- */
+  .know { list-style: none; margin: 0.5rem 0 0.9rem; padding: 0; }
+  .know li { position: relative; padding: 0.32rem 0 0.32rem 2rem; font-size: 0.94rem; line-height: 1.4; }
+  .know li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 1.4rem; height: 1.4rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-178 -182 356 356'%3E%3Cg fill='%23dce9f6' stroke='%232f5a86' stroke-width='13' stroke-linejoin='round'%3E%3Cpath transform='rotate(0)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(72)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(144)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(216)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(288)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3C/g%3E%3Cpath fill='%23d08a45' d='M0 38C-22 20 -46 4 -46 -17C-46 -40 -14 -44 0 -22C14 -44 46 -40 46 -17C46 4 22 20 0 38Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #mer-av h2 { font-size: 1.45rem; }
+  #mer-av h2 em { color: var(--blue); }
+  #mer-av p { font-size: 0.94rem; }
+  #om-meg::before { display: none; }
+  .about-big { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+  .portrait { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 16px; }
+  .mountain { display: block; margin-top: 0.9rem; }
+  .mountain img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .train-photo { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: 50% 35%; border-radius: 12px; margin: 0 0 1.25rem; }
+  .steps { list-style: none; margin: 0.6rem 0 0.9rem; padding: 0.15rem 1rem; background: #fff; border-radius: 12px; }
+  .steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: baseline; padding: 0.55rem 0; }
+  .steps li + li { border-top: 1px solid var(--border); }
+  .steps b { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 1.02rem; line-height: 1.3; color: var(--accent-dark); }
+  .steps span { font-size: 0.78rem; color: var(--muted); }
+  .steps p { grid-column: 1 / -1; margin: 0.1rem 0 0; font-size: 0.86rem; line-height: 1.4; }
+  #helseveiledning h2 { font-size: 1.45rem; }
+  #helseveiledning > p { font-size: 0.88rem; margin: 0.45rem 0; }
+  #helseveiledning > .resource-toggle > summary { font-size: 0.92rem; padding: 0.65rem 1rem; }
+  .life-phases blockquote { margin: 0; font-size: 1.45rem; line-height: 1.35; font-style: italic; color: var(--accent-dark); font-family: "Newsreader", Georgia, serif; }
+  .all-tools { margin-top: 1.25rem !important; }
+  .foot-note { max-width: 52ch; margin: 1rem auto 0; font-size: 0.85rem; }
+  .foot-note a { color: var(--accent-dark); font-weight: 600; }
+  #tjenester, #samtaler, #ressurser { scroll-margin-top: 9rem; }
+  .page-top { padding-top: 2.25rem; }
+  #ressurser .resource-grid.open { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .page-top h1 { margin: 0 0 0.5rem; font-size: 2.3rem; line-height: 1.1; }
+  .page-top p { margin: 0; max-width: 58ch; }
+  .page-top a { color: var(--accent-dark); font-weight: 600; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .about-big { grid-template-columns: 1fr; }
+    .card-section:not(.offer-banner):not(.invest-section) { padding: 1.5rem 1.25rem 1.6rem; margin: 1.5rem 0; }
+    .life-phases { margin: 1.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand"><img class="brand-logo" src="images/logo-sm-v3.png" width="56" height="56" alt="Silje Merete Helseveileder"><span class="brand-name">Silje Merete <span>SMART Helseveiledning</span></span></div>
+    <nav class="site-nav">
+      <a href="ny-forside.html#om-meg">Om meg</a>
+      <a href="min-historie.html">Min historie</a>
+      <a href="ny-forside.html#helseveiledning">Helseveiledning</a>
+      <a href="ny-forside.html#tjenester">Tjenester</a>
+      <a href="ny-forside.html#samtaler">Slik foregår det</a>
+      <a href="ny-forside.html#ressurser">Ressurser</a>
+      <a href="ny-forside.html#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-top wrap">
+  <h1>Verktøy</h1>
+  <p>Små hjelpemidler til å bli kjent med vanene dine og ta neste skritt. Åpne et tema for å se hva som finnes. <a href="ny-forside.html">← Til forsiden</a></p>
+</div>
+<div class="wrap">
+
+  <section id="ressurser" class="card-section">
+    <h2>Alle verktøy</h2>
+    <p>Noen er åpne for alle. Verktøy merket «krever kode» bruker vi sammen i veiledningen. <a class="inline-link" href="mailto:silje.merete.binder@gmail.com?subject=Kode%20til%20ressurser">Kontakt meg for å få koden →</a></p>
+    <div class="resource-grid">
+      <a class="resource-card" href="helsehjul.html">
+        <h3>Helsehjulet</h3>
+        <p>Interaktivt hjul der du selv vurderer åtte områder av helsen din, fra 1 til 10.</p>
+      </a>
+      <a class="resource-card" href="livsstilhjul.html">
+        <h3>Livsstilshjulet</h3>
+        <p>Interaktivt hjul der du selv vurderer fem sentrale levevaner (trening, kosthold, søvn, stressmestring og relasjoner) fra 1 til 10.</p>
+      </a>
+      <a class="resource-card" href="relasjoner-sosialt-liv.html">
+        <h3>Relasjoner og sosialt liv</h3>
+        <p>Kartlegging av menneskene rundt deg, mulige mål og aktuelle tiltak for bedre sosial kontakt og relasjoner.</p>
+      </a>
+      <a class="resource-card" href="belonningstavle.html">
+        <h3>Min nye vaner-tavle</h3>
+        <p>Lag din egen tavle for nye vaner, for én eller fire uker. Sett en prikk for hver dag du klarer det, og velg hva du skal belønne deg med. Kan skrives ut og henges på kjøleskapet.</p>
+        <p class="note">Krever kode fra Silje Merete</p>
+      </a>
+    </div>
+
+    <details class="resource-toggle">
+      <summary>🎄 Julekalender <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <div class="resource-grid">
+          <a class="resource-card" href="julekalender.html">
+            <h3>Julekalender: styrke og tilstedeværelse</h3>
+            <p>24 luker frem mot jul, med én styrkeøvelse og én tilstedeværelses- eller meditasjonsøvelse hver dag. Hver luke åpner fra og med sin egen dato i desember.</p>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <details class="resource-toggle">
+      <summary>Stressmestring og søvn <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <h3 class="resource-subhead">Stress</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="folelseshjul.html">
+            <h3>Følelseshjulet</h3>
+            <p>Stopp opp og sett ord på det du kjenner. Velg følelser i hjulet, se hva de kan fortelle deg om behovene dine, og finn ett lite grep. Med logg som viser mønstre over tid.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="dagbok-stresskoppen.html">
+            <h3>Dagbok for stresskoppen</h3>
+            <p>Skjema for 7 dagers selvregistrering av situasjon, intensitet og hva som fyller og tømmer stresskoppen.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="kat-skjema.html">
+            <h3>KAT-skjema: tankeregistrering</h3>
+            <p>Skjema for å registrere situasjon, automatisk tanke, følelse og atferd, og prøve ut en mer balansert alternativ tanke.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="pss10.html">
+            <h3>PSS-10: Opplevd stress-skala</h3>
+            <p>Cohens validerte spørreskjema med 10 spørsmål om hvor stresset du har opplevd den siste måneden.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="redesign-dagen.html">
+            <h3>Re-design dagen din</h3>
+            <p>Tegn tidslinjen for dagen din, se hva den forteller deg, og finn konkrete justeringer: hva må være der, hva kan endres, og hvor du trenger restitusjon og margin.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="pem-verktoykasse.html">
+            <h3>Verktøykasse for å unngå PEM</h3>
+            <p>Finn dine triggere og utfordringer, velg strategier og lag din egen plan for å unngå PEM. Med ukeskjema for aktivitet og symptomer, og et diagram som viser sammenhengen.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+        </div>
+        <h3 class="resource-subhead">Søvn</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="sovn-stress-logg.html">
+            <h3>Søvn og stress</h3>
+            <p>Ukentlig logg der du registrerer søvnkvalitet og stressnivå side om side, for å se sammenhengen mellom dem.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="sovnregistrering.html">
+            <h3>Søvnregistrering</h3>
+            <p>Skjema for én ukes selvregistrering av søvn og kveldsvaner.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <details class="resource-toggle">
+      <summary>Fysisk aktivitet og trening <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <img class="train-photo" src="images/silje-merete-trening.jpg" width="900" height="959" loading="lazy" alt="Silje Merete smiler ute i sola under en treningsøkt">
+        <h3 class="resource-subhead">Treningsopplegg</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="styrke-hjemme.html">
+            <h3>Enkel styrke hjemme</h3>
+            <p>To lavterskel styrkeprogram med illustrerte øvelser: 15 minutter med strikk og lette manualer, og et minimumsprogram på 6 til 7 minutter uten utstyr. Med skjema der du registrerer økta og sender den til meg.</p>
+          </a>
+          <a class="resource-card" href="treningsplan-3-nivaer.html">
+            <h3>Treningsplan i tre nivåer</h3>
+            <p>Start der du er, og bygg videre i ditt tempo: fra korte økter hjemme uten utstyr til tyngre styrke. Med ukeplan du kan krysse av i, illustrerte øvelser for hjemme eller treningssenter, og hjelp til å se når du er klar for neste nivå.</p>
+          </a>
+          <a class="resource-card" href="trening-kvinner-for-40.html">
+            <h3>Trening for kvinner før 40</h3>
+            <p>En treningsuke i tre nivåer for kvinner i 20- og 30-årene, fra utrent til jevnlig trening: styrke, kondisjon, hverdagsaktivitet og restitusjon. Med øvelser for treningssenter eller hjemme, enkle intervalløkter og råd om menstruasjonssyklusen.</p>
+          </a>
+          <a class="resource-card" href="ukeplan-kvinne-40.html">
+            <h3>Ukeplan for kvinner 40+</h3>
+            <p>En enkel ukeplan inspirert av Stacy Sims: to styrkeøkter, én kort intervalløkt, mye hverdagsaktivitet og nok restitusjon. Med øvelser for treningssenter eller hjemme, intervalløkt og råd om mat rundt treningen.</p>
+          </a>
+          <a class="resource-card" href="ukeplan-mann-30-50.html">
+            <h3>Ukeplan for menn 30–50+</h3>
+            <p>En treningsuke i tre nivåer, fra helt utrent til jevnlig trening: styrke, kondisjon, hverdagsaktivitet og restitusjon. Med øvelser for treningssenter eller hjemme, råd om progresjon, belastning og restitusjon, og lenker til forskningen.</p>
+          </a>
+          <a class="resource-card" href="trening-60-pluss.html">
+            <h3>Trening 60+ – sterk videre</h3>
+            <p>For kvinner og menn, i tre trinn: 60+ sterk videre, 70+ styrke, balanse og trygghet, og 80+ bevegelse, funksjon og selvstendighet. Med ukeplan, øvelser, balansetrening og tester du kan ta selv.</p>
+          </a>
+          <a class="resource-card" href="rolige-ovelser-etter-operasjon.html">
+            <h3>Rolige øvelser etter operasjon</h3>
+            <p>Et lite, skånsomt program for de første ukene etter en operasjon, for eksempel i beina eller etter lipødemkirurgi: pust, ankelpumpe, ankelsirkler og korte gåturer. Med logg du kan fylle ut underveis og sende til meg før neste samtale.</p>
+          </a>
+          <a class="resource-card" href="skulder-nakke-ovelser.html">
+            <h3>Skulder- og nakkeøvelser</h3>
+            <p>For stiv nakke, stressnakke og stive skuldre: kort pauseserie fra stolen og styrkeøvelser med strikk.</p>
+          </a>
+          <a class="resource-card" href="ovelsesbank.html">
+            <h3>Øvelsesbank</h3>
+            <p>Styrkeøvelser sortert i sju bevegelsesgrupper, for treningssenter og hjemme. Velg én øvelse fra hver gruppe, eller sjekk at ditt eget program dekker hele kroppen.</p>
+          </a>
+        </div>
+        <h3 class="resource-subhead">Registrering og oppfølging <span>Krever kode</span></h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="aktivitetsdagbok.html">
+            <h3>Aktivitetsdagbok</h3>
+            <p>Skjema for 7 dagers registrering av fysisk aktivitet, varighet og opplevd anstrengelse, og hva som gjør det lettere eller vanskeligere å være i bevegelse.</p>
+          </a>
+          <a class="resource-card" href="borg-rpe-test.html">
+            <h3>Borg CR10-skala (0 til 10)</h3>
+            <p>Registrer opplevd anstrengelse med Borgs CR10-skala, og følg utviklingen i treningsintensitet per aktivitet over tid.</p>
+          </a>
+          <a class="resource-card" href="aktivitetsklokke-data.html">
+            <h3>Data fra telefon eller aktivitetsklokke</h3>
+            <p>Skjema for 7 dagers avskrift av skritt, aktive minutter, hvilepuls og søvn fra egen helse-app eller aktivitetsklokke.</p>
+          </a>
+          <a class="resource-card" href="energi-trening.html">
+            <h3>Energi før og etter trening</h3>
+            <p>Kort bevisstgjøring over to treningsdager: hvordan kjennes energien rett før, rett etter og dagen etter? Svarene sendes rett til meg.</p>
+          </a>
+          <a class="resource-card" href="trening-energi-restitusjon.html">
+            <h3>Trening, energi og restitusjon</h3>
+            <p>Skjema du fyller ut rundt treningsøktene: energi og smerter før og etter, hvor hard økten var og hvordan kroppen kjennes neste morgen. For å finne den dosen som gir deg overskudd.</p>
+          </a>
+        </div>
+        <h3 class="resource-subhead">Tester <span>Krever kode</span></h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="1rm-testing.html">
+            <h3>1RM-testing</h3>
+            <p>Test 1RM direkte eller estimer det fra en submaksimal belastning, gjerne én beinøvelse og én overkroppsøvelse, og følg utviklingen over tid.</p>
+          </a>
+          <a class="resource-card" href="6mwt.html">
+            <h3>6-minutters gangtest (6MWT)</h3>
+            <p>Tidtaker og loggverktøy for 6-minutters gangtest. Mål utholdenhet og følg utviklingen over tid.</p>
+          </a>
+          <a class="resource-card" href="cooper-test.html">
+            <h3>Cooper-test (12 minutter)</h3>
+            <p>Tidtaker og loggverktøy for 12-minutters løpetest. Estimer VO<sub>2</sub>maks, sammenlign med normer og følg kondisjonen over tid.</p>
+          </a>
+          <a class="resource-card" href="sit-to-stand-test.html">
+            <h3>Sit-to-stand-test (30 sekunder)</h3>
+            <p>Tidtaker og telleknapp for 30-sekunders sit-to-stand-test. Mål benstyrke og funksjon, og følg utviklingen over tid.</p>
+          </a>
+          <a class="resource-card" href="ymca-step-test.html">
+            <h3>YMCA step-test</h3>
+            <p>Metronom, tidtaker og loggverktøy for YMCA 3-minutters step-test. Mål kondisjon og følg utviklingen over tid.</p>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <details class="resource-toggle">
+      <summary>Kosthold <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <h3 class="resource-subhead">Inspirasjon og ideer</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="lavkarbo-intro.html">
+            <h3>Nysgjerrig på lavkarbo?</h3>
+            <p>Små bytter, uten å legge om alt: enkle forslag og oppskrifter til frokost, middag, kveldsmat og litt planlagt kos, blant annet kjøleskapsgrøt og grønnsaksmos.</p>
+          </a>
+          <a class="resource-card" href="oppskrifter.html">
+            <h3>Mine oppskrifter</h3>
+            <p>Alle oppskriftene mine samlet på ett sted: kjøleskapsgrøt med chia og blåbær, Siljes lavkarbobrød, grønnsaksmos og Siljes nøtterike eplekake. Hver oppskrift kan skrives ut.</p>
+          </a>
+        </div>
+        <h3 class="resource-subhead">Kartlegging av kostholdet</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="kosthold-spisevaner.html">
+            <h3>Kosthold og spisevaner</h3>
+            <p>Skjema for kartlegging av hva, hvor mye, når og hvorfor du spiser, for én vanlig hverdag og én vanlig helgedag.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="kosthold-4dager.html">
+            <h3>Kosthold: 4 dagers registrering</h3>
+            <p>Grundigere skjema for kartlegging av hva, hvor mye, når og hvorfor du spiser, for 3 vanlige hverdager og 1 vanlig helgedag.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+        </div>
+        <h3 class="resource-subhead">Enkeltområder</h3>
+        <div class="resource-grid">
+          <a class="resource-card" href="maltidsinnhold.html">
+            <h3>Måltidsinnhold: tallerkenmodellen</h3>
+            <p>Skjema for 3 dagers avkrysning av hvilke matvaregrupper som var med i måltidene dine, ut fra tallerkenmodellen.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="oppmerksom-spising.html">
+            <h3>Oppmerksom spising</h3>
+            <p>Skjema for 3 dagers registrering av sult- og metthetsskala før og etter måltider, samt hvor tilstedeværende du var mens du spiste.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="porsjonskontroll.html">
+            <h3>Porsjonskontroll: håndmodellen</h3>
+            <p>Skjema for 3 dagers registrering av porsjonsstørrelser med hånden som målestokk: grønnsaker, protein, karbohydrater og fett.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+          <a class="resource-card" href="spisepauser.html">
+            <h3>Spisepauser og småspising</h3>
+            <p>Skjema for 3 dagers registrering av spisevindu og mellommåltider, og om de kom av sult eller av følelser og vaner.</p>
+            <p class="note">Krever kode fra Silje Merete</p>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <details class="resource-toggle">
+      <summary>Yoga &amp; mindfulness <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <div class="resource-grid">
+          <a class="resource-card" href="beina-opp-veggen.html">
+            <h3>Beina opp etter veggen</h3>
+            <p>Viparita Karani (en enkel, passiv øvelse som roer nervesystemet raskt ved akutt stress og uro), med forklaring og tidtaker.</p>
+          </a>
+          <a class="resource-card" href="fem-tibetanske-riter.html">
+            <h3>De fem tibetanske ritene</h3>
+            <p>Fem enkle bevegelser for styrke, bevegelighet og ro, med historikk, illustrasjon, beskrivelse av hver rite og plan for opptrapping fra 3 til 21 repetisjoner.</p>
+          </a>
+          <a class="resource-card" href="morgen-kveld-strekk.html">
+            <h3>Morgen- og kveldsstrekk</h3>
+            <p>Rolig yoga-inspirert strekk-sekvens for hele kroppen, med styrt tidtaker gjennom hver øvelse. Fin å starte eller avslutte dagen med.</p>
+          </a>
+          <a class="resource-card" href="pusteovelser.html">
+            <h3>Pusteøvelser</h3>
+            <p>To enkle, animerte pusteøvelser for ro og stressmestring: firkantpusting (4×4) og pust inn på 2, ut på 4.</p>
+          </a>
+          <a class="resource-card" href="solhilsen.html">
+            <h3>Solhilsen</h3>
+            <p>Den klassiske solhilsen fra yoga (Surya Namaskar), 12 øvelser knyttet sammen med pusten, med forklaring og illustrert oversikt i sirkel rundt sola.</p>
+          </a>
+          <a class="resource-card" href="tennisball-fotsale.html">
+            <h3>Tennisball under foten</h3>
+            <p>Egenmassasje for bindevev og fotsåle, med tidtaker per fot. Bra for stram muskulatur og til forebygging av hælsmerter.</p>
+          </a>
+        </div>
+      </div>
+    </details>
+
+    <details class="resource-toggle">
+      <summary>Mobilbruk <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <div class="resource-grid">
+          <a class="resource-card" href="mobilbevissthet.html">
+            <h3>Mobilbevissthet</h3>
+            <p>Når mobilen tar mer plass enn jeg ønsker. Om mobilvaner, tilstedeværelse og selvledelse, med bevissthetssjekk og 7-dagers mobil-reset.</p>
+          </a>
+          <a class="resource-card" href="mobilavhengighet.html">
+            <h3>Er vi avhengige av mobilen?</h3>
+            <p>Om forskjellen på problematisk mobilbruk og avhengighet, hva vi kan lære av Anonyme Alkoholikere, og seks praktiske grep for å endre mobilvanene dine.</p>
+          </a>
+        </div>
+      </div>
+    </details>
+  </section>
+
+</div>
+
+<div class="footer-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path style="fill:var(--accent-soft)" d="M0,30 C240,60 480,0 720,20 C960,40 1200,10 1440,30 L1440,60 L0,60 Z"></path>
+  </svg>
+</div>
+<footer class="closing">
+  Små skritt. Dine mål, ditt tempo.<br>
+  <strong>Du trenger ikke gjøre det alene.</strong>
+  <p class="foot-note" id="kontakt">Silje Merete (Smart) Binder<br><a href="mailto:silje.merete.binder@gmail.com">silje.merete.binder@gmail.com</a></p>
+  <p class="foot-note">Helseveiledning er ikke helsehjelp, og erstatter ikke oppfølging hos lege, psykolog eller annet helsepersonell.</p>
+</footer>
+
+</body>
+</html>
