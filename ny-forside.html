@@ -1,0 +1,1567 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silje Merete SMART Helseveiledning</title>
+<meta name="description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet. Digital oppfølging, med mulighet for fysisk møte i Drammen.">
+<meta property="og:title" content="Silje Merete SMART Helseveiledning">
+<meta property="og:description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://siljemerete.github.io/images/apple-touch-icon-sm-v3.png">
+<meta property="og:url" content="https://siljemerete.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Silje Merete SMART Helseveiledning">
+<meta name="twitter:description" content="Personlig helseveiledning for privatpersoner og bedrifter, med fokus på søvn, stress, kosthold og fysisk aktivitet.">
+<meta name="twitter:image" content="https://siljemerete.github.io/images/apple-touch-icon-sm-v3.png">
+<meta name="theme-color" content="#1f3c5c">
+<link rel="icon" href="images/favicon-sm-v3-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/apple-touch-icon-sm-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f8fb;
+    --card: #ffffff;
+    --ink: #16283a;
+    --muted: #55697c;
+    --accent: #386ba0;
+    --accent-dark: #1f3c5c;
+    --accent-soft: #e7f0f8;
+    --push: #c9823f;
+    --push-soft: #faf1e2;
+    --border: #d6e3ee;
+    --shadow: 0 1px 3px rgba(22, 40, 58, 0.08), 0 1px 2px rgba(22, 40, 58, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+
+  /* Top navigation */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(246, 248, 247, 0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    font-weight: 700;
+    color: var(--accent-dark);
+    font-size: 1.02rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .brand-logo {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+  }
+
+  .brand-name span {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  nav.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+  }
+
+  nav.site-nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    padding: 0.25rem 0.1rem;
+    border-bottom: 2px solid transparent;
+  }
+
+  nav.site-nav a:hover {
+    color: var(--accent-dark);
+    border-bottom-color: var(--accent);
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(440px, 82vh, 760px);
+    background-image:
+      linear-gradient(180deg, rgba(15, 28, 45, 0.12) 0%, rgba(15, 28, 45, 0.32) 55%, rgba(15, 28, 45, 0.82) 100%),
+      url('images/hero-havet.jpg');
+    background-size: cover;
+    background-position: center 38%;
+    overflow: hidden;
+    padding: 3rem 0 4.5rem;
+  }
+
+  .hero-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.55) 42%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.55) 58%, transparent 80%);
+    background-size: 300% 300%;
+    mix-blend-mode: overlay;
+    animation: hero-shine-sweep 12s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes hero-shine-sweep {
+    0% { background-position: 0% 10%; }
+    50% { background-position: 100% 90%; }
+    100% { background-position: 0% 10%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-shine { animation: none; }
+  }
+
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    line-height: 0;
+  }
+
+  .hero-wave svg {
+    display: block;
+    width: 100%;
+    height: 56px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    text-align: left;
+  }
+
+  .hero-cta-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 1.1rem;
+  }
+
+  .stat-badge {
+    display: inline-flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .stat-number {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--accent-dark);
+  }
+
+  .stat-label {
+    margin: 0.2rem 0 0;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .hero h1 {
+    margin: 0 0 0.5rem;
+    font-size: 2.25rem;
+    line-height: 1.15;
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(10, 22, 36, 0.45);
+    text-wrap: balance;
+  }
+
+  .hero p.tagline {
+    margin: 0 0 0.75rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.4);
+    font-size: 1.08rem;
+  }
+
+  .hero p.value-prop {
+    margin: 0 0 1.5rem;
+    color: #fff;
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.4);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .hero-content { text-align: center; max-width: 100%; }
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+  }
+
+  .cta-button:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  /* Sections */
+  .card-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.85rem 1.85rem 2.1rem;
+    margin: 2.25rem 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5rem;
+  }
+
+  .card-section:nth-of-type(even):not(.invest-section) {
+    background: var(--accent-soft);
+  }
+
+  .card-section:nth-of-type(even):not(.invest-section) .service-card {
+    background: #fff;
+  }
+
+  .kicker {
+    margin: 0 0 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .invest-section .kicker,
+  .hero .kicker {
+    color: var(--accent-soft);
+  }
+
+  .card-section h2 {
+    margin-top: 0;
+    color: var(--accent-dark);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .card-section p {
+    margin: 0.6rem 0;
+  }
+
+  .card-section p:last-child {
+    margin-bottom: 0;
+  }
+
+  .card-section a.inline-link {
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  .invest-section {
+    position: relative;
+    overflow: hidden;
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+    text-align: center;
+  }
+
+  .invest-section > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .invest-section::before,
+  .invest-section::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .invest-section::before {
+    background: #3d8ce0;
+    top: -140px;
+    left: -100px;
+    animation: aurora-drift-1 7s ease-in-out infinite alternate;
+  }
+
+  .invest-section::after {
+    background: #7fc0f0;
+    bottom: -160px;
+    right: -110px;
+    animation: aurora-drift-2 9s ease-in-out infinite alternate;
+  }
+
+  @keyframes aurora-drift-1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(140px, 90px) scale(1.35); }
+  }
+
+  @keyframes aurora-drift-2 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(-130px, -80px) scale(1.3); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .invest-section::before,
+    .invest-section::after {
+      animation: none;
+    }
+  }
+
+  .invest-section h2,
+  .invest-section p {
+    color: #fff;
+  }
+
+  .invest-section p {
+    max-width: 56ch;
+    margin-inline: auto;
+  }
+
+  .invest-section .cta-button {
+    margin-top: 0.75rem;
+    background: #fff;
+    color: var(--accent-dark);
+    border-color: #fff;
+  }
+
+  .invest-section .cta-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+  }
+
+  .offer-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    background: linear-gradient(120deg, var(--accent-dark), var(--accent));
+    border-color: var(--accent-dark);
+  }
+
+  .offer-content {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .offer-chip {
+    flex: 0 0 auto;
+    background: var(--push);
+    color: #fff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.35rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--push);
+  }
+
+  .offer-text h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .offer-text p {
+    margin: 0.15rem 0 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+  }
+
+  .offer-banner .cta-button {
+    flex: 0 0 auto;
+    background: #fff;
+    color: var(--accent-dark);
+    border-color: #fff;
+    white-space: nowrap;
+  }
+
+  .offer-banner .cta-button:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-soft);
+  }
+
+  @media (max-width: 560px) {
+    .offer-banner { justify-content: center; text-align: center; }
+    .offer-content { flex-direction: column; gap: 0.5rem; }
+  }
+
+  section.card-section.offer-banner.offer-calm {
+    background: #fbf8f3;
+    border: 1px solid #e6dccd;
+    box-shadow: none;
+  }
+
+  .offer-calm .offer-text h2 { color: var(--accent-dark); }
+  .offer-calm .offer-text p { color: var(--muted); }
+
+  .offer-banner.offer-calm .cta-button {
+    background: transparent;
+    color: var(--accent-dark);
+    border: 1.5px solid var(--accent-dark);
+  }
+
+  .offer-banner.offer-calm .cta-button:hover {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent-dark);
+  }
+
+  section.card-section.offer-banner.offer-12 {
+    background: var(--accent-soft);
+    border: 2px solid var(--accent);
+  }
+
+  .offer-12 .offer-text h2 { color: var(--accent-dark); }
+  .offer-12 .offer-text p { color: var(--ink); }
+  .offer-12 .offer-text s { color: var(--muted); text-decoration-color: rgba(85, 105, 124, 0.5); }
+
+  .offer-12 .cta-button {
+    background: var(--accent-dark);
+    color: #fff;
+    border-color: var(--accent-dark);
+  }
+
+  .offer-12 .cta-button:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .julekalender-cta {
+    margin: 2.25rem 0;
+    text-align: center;
+  }
+
+  .julekalender-cta-link {
+    display: inline-block;
+    max-width: 100%;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    background: #f6efdd;
+    border: 4px double #b23a3a;
+    border-radius: 4px;
+    color: #7a1414;
+    padding: 1.6rem 3.25rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(43, 35, 24, 0.10);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .julekalender-cta-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(43, 35, 24, 0.18);
+  }
+
+  .julekalender-cta-title {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .julekalender-cta-sub {
+    display: block;
+    margin-top: 0.45rem;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 1.02rem;
+    color: #6d5f47;
+  }
+
+  @media (max-width: 560px) {
+    .julekalender-cta-link { padding: 1.3rem 1.6rem; }
+    .julekalender-cta-title { font-size: 1.55rem; }
+    .julekalender-cta-sub { font-size: 0.92rem; }
+  }
+
+  /* Om meg */
+  #om-meg {
+    position: relative;
+    overflow: hidden;
+  }
+
+  #om-meg::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 520px;
+    height: 520px;
+    transform: translate(-50%, -50%);
+    background: url('images/vannmerke-blomst-v2.png') center / contain no-repeat;
+    opacity: 0.31;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #om-meg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .about-grid {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .photo-placeholder,
+  .profile-photo {
+    flex: 0 0 auto;
+    width: 150px;
+    height: 180px;
+    border-radius: 16px;
+  }
+
+  .photo-placeholder {
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    border: 2px dashed var(--border);
+  }
+
+  .profile-photo {
+    object-fit: cover;
+    border: 4px solid var(--accent-soft);
+    box-shadow: var(--shadow);
+  }
+
+  .about-text {
+    flex: 1 1 320px;
+  }
+
+  .credential-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding: 0.6rem 1.1rem;
+    background: var(--accent-soft);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.88rem;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+  }
+
+  .credential-badge:hover {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(31, 60, 92, 0.25);
+    transform: translateY(-1px);
+  }
+
+  .credential-badge strong {
+    color: var(--accent-dark);
+  }
+
+  .credential-badge:hover strong {
+    color: #fff;
+  }
+
+  .credential-badge svg {
+    flex: 0 0 auto;
+    transition: stroke 0.15s ease;
+  }
+
+  .credential-badge:hover svg {
+    stroke: #fff;
+  }
+
+  .badge-arrow {
+    margin-left: 0.1rem;
+    font-weight: 700;
+  }
+
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .badge-row .credential-badge {
+    margin-top: 0;
+  }
+
+  .story-badge {
+    background: var(--push-soft);
+    border-color: var(--push);
+  }
+
+  .story-badge:hover {
+    background: var(--push);
+    color: #fff;
+  }
+
+  .flower-icon {
+    vertical-align: -3px;
+  }
+
+  .edu-toggle {
+    margin-top: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .edu-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.85rem 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .edu-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .edu-toggle > summary .chevron {
+    transition: transform 0.15s ease;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .edu-toggle[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  .edu-toggle-body {
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .edu-toggle-body p {
+    margin: 0.6rem 0 0;
+  }
+
+  .edu-toggle-body p:first-child {
+    margin-top: 0;
+  }
+
+  /* Service and resource cards */
+  .service-grid,
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 0.9rem;
+  }
+
+  .service-card {
+    background: var(--accent-soft);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+
+  .card-icon {
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1rem;
+  }
+
+  .service-card p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .method-highlight {
+    position: relative;
+    overflow: hidden;
+    grid-column: 1 / -1;
+    background: var(--accent-dark);
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .method-highlight > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .method-highlight::before,
+  .method-highlight::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.65;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .method-highlight::before {
+    background: #3d8ce0;
+    top: -140px;
+    left: -100px;
+    animation: aurora-drift-1 7s ease-in-out infinite alternate;
+  }
+
+  .method-highlight::after {
+    background: #7fc0f0;
+    bottom: -160px;
+    right: -110px;
+    animation: aurora-drift-2 9s ease-in-out infinite alternate;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .method-highlight::before,
+    .method-highlight::after {
+      animation: none;
+    }
+  }
+
+  .method-highlight .card-icon {
+    margin-bottom: 0;
+    flex: 0 0 auto;
+  }
+
+  .method-highlight h3,
+  .method-highlight p {
+    color: #fff;
+  }
+
+  .method-highlight h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .method-highlight p {
+    font-size: 0.98rem;
+    max-width: 56ch;
+  }
+
+  @media (max-width: 560px) {
+    .method-highlight { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+  }
+
+  .resource-card {
+    display: block;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .resource-card:hover {
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .resource-toggle {
+    margin-top: 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .resource-toggle > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.9rem 1.1rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    background: var(--accent-soft);
+    font-size: 1.02rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .resource-toggle > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .resource-toggle > summary .chevron {
+    transition: transform 0.15s ease;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+
+  .resource-toggle[open] > summary .chevron {
+    transform: rotate(90deg);
+  }
+
+  .resource-toggle-body {
+    padding: 1.1rem 1.1rem 1.25rem;
+  }
+
+  .resource-subhead {
+    margin: 1.5rem 0 0;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .resource-subhead:first-child { margin-top: 0; }
+
+  .resource-subhead span {
+    margin-left: 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+
+  .resource-subhead span::before { content: "· "; }
+
+  .resource-toggle .coming-soon {
+    margin: 0.9rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* Helhetlig helse-modellen */
+  .health-model {
+    margin-top: 1.25rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  .health-model-figure {
+    margin: 0;
+  }
+
+  .health-model-figure img {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    margin: 0 auto;
+    mix-blend-mode: multiply;
+  }
+
+  .health-model-balance {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .health-model-balance h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1.15rem;
+  }
+
+  @media (max-width: 640px) {
+    .health-model {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Livsfaser: bilde med tekst under */
+  .life-phases {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 2.25rem 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 5rem;
+  }
+
+  .life-phases-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .life-phases-text {
+    padding: 1.6rem 1.85rem 1.85rem;
+    text-align: center;
+  }
+
+  .life-phases h2 {
+    margin: 0 auto 0.6rem;
+    max-width: 30ch;
+    color: var(--accent-dark);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .life-phases p {
+    margin: 0.5rem auto 0;
+    max-width: 60ch;
+  }
+
+  .life-phases p.kicker {
+    margin: 0 auto 0.35rem;
+  }
+
+  @media (min-width: 720px) {
+    .life-phases {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: stretch;
+    }
+    .life-phases-photo {
+      height: 100%;
+      min-height: 320px;
+      aspect-ratio: auto;
+      object-position: 30% center;
+      order: 2;
+    }
+    .life-phases-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 2rem 2.1rem;
+      text-align: left;
+    }
+    .life-phases h2,
+    .life-phases p,
+    .life-phases p.kicker {
+      margin-left: 0;
+      margin-right: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .life-phases-text { padding: 1.3rem 1.25rem 1.5rem; }
+    .life-phases h2 { font-size: 1.3rem; }
+  }
+
+  .quote-card {
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin: 1.75rem 0;
+    text-align: center;
+  }
+
+  .quote-card blockquote {
+    margin: 0;
+    font-size: 1.25rem;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--accent-dark);
+    max-width: 42ch;
+    margin-inline: auto;
+  }
+
+  .quote-label {
+    margin: 0 0 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .resource-card h3 {
+    margin: 0 0 0.4rem;
+    color: var(--accent-dark);
+    font-size: 1rem;
+  }
+
+  .resource-card p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .resource-card .note {
+    color: var(--accent-dark);
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .contact-card {
+    margin: 1rem 0 0;
+  }
+
+  .kontakt-grid {
+    display: flex;
+    gap: 1.75rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 0.5rem;
+  }
+
+  .kontakt-text {
+    flex: 1 1 320px;
+  }
+
+  .kontakt-qr {
+    flex: 0 0 auto;
+    width: 170px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  @media (max-width: 560px) {
+    .kontakt-grid { justify-content: center; }
+    .kontakt-qr { margin: 0.5rem auto 0; }
+  }
+
+  .contact-name {
+    margin: 0;
+    font-weight: 600;
+    color: var(--accent-dark);
+    font-size: 0.8rem;
+  }
+
+  .contact-detail {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-size: 0.72rem;
+  }
+
+  .tjenester-photo {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+  }
+
+  .footer-wave {
+    line-height: 0;
+    margin-top: 2rem;
+  }
+
+  .footer-wave svg {
+    display: block;
+    width: 100%;
+    height: 48px;
+  }
+
+  footer.closing {
+    margin: 0;
+    text-align: center;
+    padding: 1.5rem 1.25rem 2rem;
+    background: var(--accent-soft);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  footer.closing strong {
+    color: var(--accent-dark);
+  }
+
+  @media (max-width: 560px) {
+    .nav-wrap { justify-content: center; text-align: center; }
+    .hero h1 { font-size: 1.6rem; }
+  }
+  /* ---- Rolig, lys stil med serif-overskrifter (som 12-ukers-siden) ---- */
+  :root {
+    --bg: #f7f9fc;
+    --ink: #111827;
+    --muted: #5b6575;
+    --blue: #1f5fd1;
+    --border: #e4e8ef;
+  }
+
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  h1, h2, h3:not(.resource-subhead), .quote-card blockquote {
+    font-family: "Newsreader", Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .site-header {
+    background: rgba(247, 249, 252, 0.92);
+  }
+
+  .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    box-shadow: 0 1px 6px rgba(22, 40, 58, 0.15);
+  }
+
+  .brand { gap: 0.7rem; }
+
+  .brand {
+    font-family: "Newsreader", Georgia, serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+
+  .brand-name span { color: var(--blue); font-style: italic; font-weight: 400; }
+
+  /* Mobil/nettbrett: teksten nederst på bildet, ansikt og overkropp synlig */
+  .hero {
+    display: flex;
+    align-items: flex-end;
+    min-height: 153vw;
+    padding: 2rem 0 4.25rem;
+    background-color: #5b6470;
+    background-image:
+      linear-gradient(180deg, rgba(15, 28, 45, 0) 30%, rgba(15, 28, 45, 0.45) 55%, rgba(15, 28, 45, 0.8) 100%),
+      url('images/hero-havet.jpg');
+    background-repeat: no-repeat;
+    background-size: 100% 100%, 150% auto;
+    background-position: center, left 71% top -46vw;
+  }
+
+  .hero-content {
+    max-width: 860px;
+    text-align: left;
+  }
+
+  .hero h1 { max-width: 18ch; }
+
+  /* PC: teksten til venstre, Silje Merete til høyre */
+  @media (min-width: 900px) {
+    .hero {
+      display: flex;
+      align-items: center;
+      min-height: 66vw;
+      max-height: none;
+      padding: 3rem 0 4.5rem;
+      background-image:
+        linear-gradient(90deg, rgba(15, 28, 45, 0.55) 0%, rgba(15, 28, 45, 0.3) 45%, rgba(15, 28, 45, 0) 62%),
+        url('images/hero-havet.jpg');
+      background-size: 100% 100%, 120% auto;
+      background-position: center, left 0 top -43vw;
+    }
+
+    .hero-content { width: 100%; }
+    .hero-content > *, .hero h1 { max-width: 440px; }
+  }
+
+  .hero .kicker {
+    margin: 0 0 0.75rem;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 8px rgba(10, 22, 36, 0.5);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    font-size: 0.78rem;
+  }
+
+  .hero h1 {
+    margin: 0 0 1.25rem;
+    color: #fff;
+    text-shadow: 0 2px 16px rgba(10, 22, 36, 0.5);
+    font-size: 2.9rem;
+    line-height: 1.08;
+  }
+
+  .hero h1 em {
+    color: #cfe0ff;
+    font-style: italic;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips li {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(4px);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .cta-button {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+  }
+
+  .cta-button:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+  }
+
+  .hero .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 0.5rem 1.1rem;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  .hero .hero-cta:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+  }
+
+  .hero-note {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 10px rgba(10, 22, 36, 0.5);
+  }
+
+  .card-section {
+    border-radius: 18px;
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+  }
+
+  .card-section h2 {
+    font-size: 1.85rem;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+
+  .kicker { letter-spacing: 0.14em; }
+
+  @media (max-width: 640px) {
+    .hero-content { text-align: left; }
+    nav.site-nav {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      width: 100%;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    nav.site-nav::-webkit-scrollbar { display: none; }
+    nav.site-nav a { white-space: nowrap; }
+  }
+
+  @media (max-width: 560px) {
+    .nav-wrap { justify-content: flex-start; text-align: left; padding: 0.7rem 1.25rem; }
+    .hero h1 { font-size: 2.15rem; margin-bottom: 1rem; }
+    .chips { margin-bottom: 1.1rem; }
+    .card-section h2 { font-size: 1.6rem; }
+  }
+  /* ---- Enklere forside ---- */
+  .know { list-style: none; margin: 0.5rem 0 0.9rem; padding: 0; }
+  .know li { position: relative; padding: 0.32rem 0 0.32rem 2rem; font-size: 0.94rem; line-height: 1.4; }
+  .know li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 1.4rem; height: 1.4rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-178 -182 356 356'%3E%3Cg fill='%23dce9f6' stroke='%232f5a86' stroke-width='13' stroke-linejoin='round'%3E%3Cpath transform='rotate(0)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(72)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(144)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(216)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3Cpath transform='rotate(288)' d='M0 8C-54 -45 -52 -115 0 -168C52 -115 54 -45 0 8Z'/%3E%3C/g%3E%3Cpath fill='%23d08a45' d='M0 38C-22 20 -46 4 -46 -17C-46 -40 -14 -44 0 -22C14 -44 46 -40 46 -17C46 4 22 20 0 38Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  #mer-av h2 { font-size: 1.45rem; }
+  #mer-av h2 em { color: var(--blue); }
+  #mer-av p { font-size: 0.94rem; }
+  #om-meg::before { display: none; }
+  .about-big { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.75rem; align-items: center; }
+  .portrait { display: block; width: 100%; height: auto; aspect-ratio: 5 / 6; object-fit: cover; border-radius: 16px; }
+  .mountain { display: block; margin-top: 0.9rem; }
+  .mountain img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .train-photo { display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: 50% 35%; border-radius: 12px; margin: 0 0 1.25rem; }
+  .steps { list-style: none; margin: 0.6rem 0 0.9rem; padding: 0.15rem 1rem; background: #fff; border-radius: 12px; }
+  .steps li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: baseline; padding: 0.55rem 0; }
+  .steps li + li { border-top: 1px solid var(--border); }
+  .steps b { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 1.02rem; line-height: 1.3; color: var(--accent-dark); }
+  .steps span { font-size: 0.78rem; color: var(--muted); }
+  .steps p { grid-column: 1 / -1; margin: 0.1rem 0 0; font-size: 0.86rem; line-height: 1.4; }
+  #helseveiledning h2 { font-size: 1.45rem; }
+  #helseveiledning > p { font-size: 0.88rem; margin: 0.45rem 0; }
+  #helseveiledning > .resource-toggle > summary { font-size: 0.92rem; padding: 0.65rem 1rem; }
+  .life-phases blockquote { margin: 0; font-size: 1.45rem; line-height: 1.35; font-style: italic; color: var(--accent-dark); font-family: "Newsreader", Georgia, serif; }
+  .all-tools { margin-top: 1.25rem !important; }
+  .foot-note { max-width: 52ch; margin: 1rem auto 0; font-size: 0.85rem; }
+  .foot-note a { color: var(--accent-dark); font-weight: 600; }
+  #tjenester, #samtaler, #ressurser { scroll-margin-top: 9rem; }
+  .page-top { padding-top: 2.25rem; }
+  #ressurser .resource-grid.open { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .page-top h1 { margin: 0 0 0.5rem; font-size: 2.3rem; line-height: 1.1; }
+  .page-top p { margin: 0; max-width: 58ch; }
+  .page-top a { color: var(--accent-dark); font-weight: 600; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .about-big { grid-template-columns: 1fr; }
+    .card-section:not(.offer-banner):not(.invest-section) { padding: 1.5rem 1.25rem 1.6rem; margin: 1.5rem 0; }
+    .life-phases { margin: 1.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <div class="brand"><img class="brand-logo" src="images/logo-sm-v3.png" width="56" height="56" alt="Silje Merete Helseveileder"><span class="brand-name">Silje Merete <span>SMART Helseveiledning</span></span></div>
+    <nav class="site-nav">
+      <a href="#om-meg">Om meg</a>
+      <a href="min-historie.html">Min historie</a>
+      <a href="#helseveiledning">Helseveiledning</a>
+      <a href="#tjenester">Tjenester</a>
+      <a href="#samtaler">Slik foregår det</a>
+      <a href="#ressurser">Ressurser</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-shine" aria-hidden="true"></div>
+  <div class="wrap hero-content">
+    <p class="kicker">Personlig helseveiledning</p>
+    <h1>Små skritt. Bedre hverdag. <em>Hele deg</em> i fokus.</h1>
+    <ul class="chips">
+      <li>20+ års erfaring</li>
+      <li>Digitalt · eller i Drammen</li>
+    </ul>
+    <p class="hero-note">20 år med å se mennesker gjennom endring. Nå er blikket mitt rettet mot hele deg.</p>
+  </div>
+  <div class="hero-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path style="fill:var(--accent-soft)" opacity="0.7" d="M0,45 C240,95 480,5 720,35 C960,65 1200,15 1440,55 L1440,100 L0,100 Z"></path>
+      <path style="fill:var(--bg)" d="M0,65 C240,25 480,90 720,55 C960,20 1200,80 1440,40 L1440,100 L0,100 Z"></path>
+    </svg>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <section id="tolv-uker" class="card-section offer-banner offer-12">
+    <div class="offer-content">
+      <span class="offer-chip">50 %</span>
+      <div class="offer-text">
+        <h2>12 ukers helseveiledning</h2>
+        <p>Introduksjonspris ut juni 2027</p>
+      </div>
+    </div>
+    <a class="cta-button" href="helseveiledning-12-uker.html">Les mer →</a>
+  </section>
+
+  <section id="mer-av" class="card-section">
+    <h2>Hva ønsker du deg <em>mer</em> av?</h2>
+    <ul class="know">
+      <li>Overskudd og energi</li>
+      <li>Bedre søvn og restitusjon</li>
+      <li>Ro i en travel hverdag</li>
+      <li>En sterk kropp som er god å bo i</li>
+      <li>God mat, og en mage som spiller på lag</li>
+      <li>Gode vaner som varer</li>
+    </ul>
+    <p><strong>Du er allerede i gang.</strong> Vi bygger videre på det som fungerer for deg.</p>
+    <p style="margin-top:0.9rem"><a class="cta-button" href="helsesjekk.html">Book en gratis samtale →</a></p>
+  </section>
+
+  <section id="om-meg" class="card-section">
+    <div class="about-big">
+      <img class="portrait" src="images/profilbilde-2.jpg" width="600" height="720" alt="Silje Merete Binder smiler i skogen, i en mørk Abel-jakke">
+      <div>
+        <h2>Hei, jeg er Silje Merete</h2>
+        <p>Jeg er utdannet pedagog og leder, og jeg brenner for mennesker og for naturen vår.</p>
+        <p>I over 20 år har jeg fått være med når mennesker vokser og finner sin egen vei. Det gir meg like mye glede i dag! Nå er jeg i sluttfasen av utdanningen ved <a class="inline-link" href="https://abel.no/" target="_blank" rel="noopener">Abel</a>, og snart ferdig sertifisert helseveileder.</p>
+        <p>Jeg har selv endret vaner midt i livet, og fått mer energi og overskudd. Den gleden vil jeg gjerne dele.</p>
+        <p><a class="inline-link" href="min-historie.html">Les min historie →</a></p>
+        <a class="mountain" href="min-historie.html" aria-label="Les min historie"><img src="images/silje-merete-fjell.jpg" width="900" height="1600" loading="lazy" alt="Silje Merete smiler på fjellet, med en varde og vid utsikt bak seg"></a>
+      </div>
+    </div>
+        <details class="edu-toggle">
+          <summary>Utdanning og bakgrunn <span class="chevron">▸</span></summary>
+          <div class="edu-toggle-body">
+            <p>Jeg har en cand.mag. i barnevernspedagogikk og utviklingsstudier, med videreutdanning i veiledning og ledelse.</p>
+            <p>Jeg har hele tiden arbeidet tett med mennesker i utvikling, blant annet som leder i barnehage, og det har gitt meg god trening i å møte mennesker der de er, og i å skape rom hvor det er trygt å snakke om endring.</p>
+            <p>Videreutdanningen som helseveileder bygger videre på pedagogikk- og ledelseserfaringen min, med et konkret fokus på hvordan man kartlegger vaner og støtter varig endring over tid.</p>
+          </div>
+        </details>
+  </section>
+
+  <section id="helseveiledning" class="card-section">
+    <h2>Slik foregår det</h2>
+    <ol class="steps" id="samtaler">
+      <li><b>1. Vi blir kjent</b><span>Gratis samtale</span><p>Vi finner ut om dette passer for deg.</p></li>
+      <li><b>2. Vi finner retningen</b><span>Ca. 60 min</span><p>Vi ser på hverdagen din og setter realistiske mål.</p></li>
+      <li><b>3. Vi følger opp</b><span>Hver uke, ca. 15 min</span><p>Vi ser hva som fungerer, og justerer.</p></li>
+    </ol>
+    <details class="resource-toggle">
+      <summary>Hva er helseveiledning? <span class="chevron">▸</span></summary>
+      <div class="resource-toggle-body">
+        <p>Helseveiledning handler om å støtte og motivere til å ta gode valg for egen helse, gjennom samtale, kunnskap og konkrete, realistiske mål som bygger på det som allerede fungerer i livet ditt. Målet er å hjelpe deg med å finne dine gode vaner og din egen vei videre.</p>
+
+        <div class="service-grid method-grid">
+          <div class="service-card">
+            <svg class="card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+            <h3>1. Kartlegging</h3>
+            <p>Vi ser sammen på hvordan hverdagen din ser ut i dag (søvn, kosthold, aktivitet, stress og relasjoner), blant annet med helsehjulet.</p>
+          </div>
+          <div class="service-card">
+            <svg class="card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="1.8" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/></svg>
+            <h3>2. Samtale og motivasjon</h3>
+            <p>Gjennom samtale utforsker vi dine egne grunner til endring, og det som allerede fungerer i livet ditt.</p>
+          </div>
+          <div class="service-card">
+            <svg class="card-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent-dark)" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.9" fill="var(--accent-dark)"/></svg>
+            <h3>3. Konkrete mål</h3>
+            <p>Sammen setter vi konkrete, realistiske mål tilpasset akkurat din situasjon og ditt eget tempo.</p>
+          </div>
+          <div class="service-card method-highlight">
+            <svg class="card-icon" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7V3.5M18 5.3H15"/><path d="M21 12a9 9 0 0 1-15 6.7v1.8M6 18.7H9"/></svg>
+            <div class="method-highlight-text">
+              <h3>4. Oppfølging over tid</h3>
+              <p>Vaner som varer er ingen quick fix. Det krever at du er villig til å investere tid i din egen helse, og med faste, korte oppfølgingssamtaler bygger vi det steg for steg.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>Denne tilnærmingen bygger på metodikken fra <a class="inline-link" href="https://abel.no/" target="_blank" rel="noopener">Abel</a>, som utdanner helseveiledere i Norge.</p>
+      </div>
+    </details>
+    <p>Alt vi snakker om er underlagt taushetsplikt.</p>
+    <p id="tjenester"><strong>For arbeidsplasser:</strong> Jeg holder også foredrag og kurs, og følger opp ansatte. <a class="inline-link" href="mailto:silje.merete.binder@gmail.com?subject=Helseveiledning%20for%20arbeidsplassen">Send meg en e-post →</a></p>
+  </section>
+
+  <section id="helhetlig-helse" class="card-section">
+    <div class="health-model" style="margin-top:0">
+      <figure class="health-model-figure">
+        <img src="images/helhetlig-helse-modell-v3.jpg" width="1028" height="1028" loading="lazy" alt="Modellen Helhetlig – i balanse: en sirkel med fem områder, stress, søvn og restitusjon, kosthold, fysisk aktivitet og trening, og relasjoner, som er vevd sammen i et blomstermønster med et hjerte i midten">
+      </figure>
+      <div class="health-model-text">
+        <h2>Helhetlig – i balanse</h2>
+        <p>Alt henger sammen. En liten endring på ett område kan merkes i hele sirkelen. Målet er balanse, ikke perfeksjon.</p>
+        <p><a class="cta-button" href="livsstilhjul.html">Prøv Livsstilshjulet →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div id="livsfaser" class="life-phases">
+    <img class="life-phases-photo" src="images/livsfaser-blader-hav.jpg" width="1672" height="941" loading="lazy" alt="Høstblader i mange farger og former ligger sammen på en gammel treplatting ved sjøen i lavt sollys">
+    <div class="life-phases-text">
+      <blockquote>Din framtid skapes av vanene du gjentar, ikke de kortsiktige målene du setter.</blockquote>
+    </div>
+  </div>
+
+  <section id="ressurser" class="card-section">
+    <h2>Prøv noe med en gang</h2>
+    <p>Disse er gratis og åpne for alle.</p>
+    <div class="resource-grid open">
+      <a class="resource-card" href="helsehjul.html"><h3>Helsehjulet</h3><p>Se hvordan du har det på åtte områder.</p></a>
+      <a class="resource-card" href="treningsplan-3-nivaer.html"><h3>Treningsplan i tre nivåer</h3><p>Start hjemme uten utstyr, og bygg videre.</p></a>
+      <a class="resource-card" href="morgen-kveld-strekk.html"><h3>Morgen- og kveldsstrekk</h3><p>Rolig strekk for hele kroppen, med tidtaker.</p></a>
+      <a class="resource-card" href="oppskrifter.html"><h3>Mine oppskrifter</h3><p>Brød, grøt og eplekake fra mitt eget kjøkken.</p></a>
+    </div>
+    <p class="all-tools"><a class="cta-button" href="ny-verktoy.html">Se alle verktøyene →</a></p>
+  </section>
+
+  <section id="investering" class="card-section invest-section">
+    <p class="kicker">Hvorfor nå</p>
+    <h2>En investering i deg selv</h2>
+    <p>Helseveiledning er en investering i deg selv, akkurat som et medlemskap på et treningssenter, hvis du bruker det. I helseveiledningen går jeg veien sammen med deg, og du vil kunne få det livet du bestemmer deg for.</p>
+    <a class="cta-button" href="mailto:silje.merete.binder@gmail.com?subject=Henvendelse%20om%20helseveiledning">Send meg en e-post</a>
+  </section>
+
+  <section id="gratis-samtale" class="card-section offer-banner offer-calm">
+    <div class="offer-content">
+      <span class="offer-chip">Gratis</span>
+      <div class="offer-text">
+        <h2>Book en uforpliktende samtale</h2>
+        <p>Svar på to spørsmål, så tar jeg kontakt.</p>
+      </div>
+    </div>
+    <a class="cta-button" href="helsesjekk.html">Book samtale →</a>
+  </section>
+
+</div>
+
+<div class="footer-wave" aria-hidden="true">
+  <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path style="fill:var(--accent-soft)" d="M0,30 C240,60 480,0 720,20 C960,40 1200,10 1440,30 L1440,60 L0,60 Z"></path>
+  </svg>
+</div>
+<footer class="closing">
+  Små skritt. Dine mål, ditt tempo.<br>
+  <strong>Du trenger ikke gjøre det alene.</strong>
+  <p class="foot-note" id="kontakt">Silje Merete (Smart) Binder<br><a href="mailto:silje.merete.binder@gmail.com">silje.merete.binder@gmail.com</a></p>
+  <p class="foot-note">Helseveiledning er ikke helsehjelp, og erstatter ikke oppfølging hos lege, psykolog eller annet helsepersonell.</p>
+</footer>
+
+</body>
+</html>
